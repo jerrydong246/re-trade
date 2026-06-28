@@ -1,0 +1,174 @@
+#:import theme ui.styles.theme
+
+# Primary nav link — clean text label with active indicator
+<NavLink@ButtonBehavior+Label>:
+    is_active: False
+    bold: root.is_active
+    color: theme.ACCENT_CYAN if root.is_active else theme.NAV_TEXT_SECONDARY
+    font_size: theme.FONT_SIZE_SMALL
+    size_hint_x: None
+    width: self.texture_size[0] + dp(20)
+    canvas.before:
+        Color:
+            rgba: theme.NAV_BG_HOVER if root.is_active else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_SM]
+    # Active dot indicator at the bottom of the bar
+    canvas.after:
+        Color:
+            rgba: theme.ACCENT_CYAN if root.is_active else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.center_x - dp(3), self.y + dp(2)
+            size: dp(6), dp(2)
+            radius: [dp(1)]
+
+<ClickableLogo@ButtonBehavior+Image>:
+
+<ClickableBox@ButtonBehavior+BoxLayout>:
+
+<NotifBell@ButtonBehavior+BoxLayout>:
+    has_unread: False
+    unread_count: 0
+    spacing: dp(3)
+    Icon:
+        name: "notification_bell"
+        color: theme.ACCENT_GOLD if root.has_unread else theme.NAV_TEXT_SECONDARY
+        size: dp(18), dp(18)
+        size_hint: None, None
+        pos_hint: {"center_y": 0.5}
+    Label:
+        text: str(root.unread_count) if root.has_unread else ""
+        color: theme.ACCENT_GOLD
+        bold: True
+        font_size: theme.FONT_SIZE_SMALL
+        size_hint_x: None
+        width: self.texture_size[0] + dp(2)
+
+<TopBar>:
+    orientation: "horizontal"
+    padding: [root.padding_left, dp(10), dp(20), dp(10)]
+    spacing: dp(6)
+    canvas.before:
+        Color:
+            rgba: theme.NAV_BG
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        # Soft downward shadow gradient so the bar reads as elevated above
+        # the screen content scrolling beneath it (stacked fading rects —
+        # same technique as item_card.kv's image-area fade).
+        Color:
+            rgba: 0, 0, 0, 0.22
+        Rectangle:
+            pos: self.x, self.y - dp(4)
+            size: self.width, dp(4)
+        Color:
+            rgba: 0, 0, 0, 0.10
+        Rectangle:
+            pos: self.x, self.y - dp(8)
+            size: self.width, dp(4)
+        # Soft hairline at the bottom — no harsh cyan glow
+        Color:
+            rgba: theme.NAV_BORDER
+        Line:
+            points: [self.x, self.y, self.x + self.width, self.y]
+            width: 1
+
+    # Logo lives in a floating overlay above RootLayout instead (app.py) so
+    # it can slide far enough left to cover the collapsed sidebar — this is
+    # just a same-width placeholder to keep the rest of the bar's spacing.
+    Widget:
+        size_hint_x: None
+        width: dp(140)
+
+    # Spacer between logo and search
+    Widget:
+        size_hint_x: None
+        width: dp(12)
+
+    # ── Points HUD — always visible, even on narrow windows ──────────
+    ClickableBox:
+        size_hint_x: None
+        width: self.minimum_width
+        padding: [dp(10), dp(0)]
+        spacing: dp(6)
+        on_release: root.go("points")
+        canvas.before:
+            Color:
+                rgba: theme.NAV_BG_ELEVATED
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [theme.RADIUS_MD]
+            Color:
+                rgba: theme.TYPE_POINTS[0], theme.TYPE_POINTS[1], theme.TYPE_POINTS[2], 0.85
+            Line:
+                rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_MD)
+                width: 1.1
+        Icon:
+            name: "points"
+            color: theme.TYPE_POINTS
+            size: dp(15), dp(15)
+            size_hint: None, None
+            pos_hint: {"center_y": 0.5}
+        Label:
+            text: str(root.points_balance) + " TP"
+            color: theme.TYPE_POINTS
+            bold: True
+            font_size: theme.FONT_SIZE_SMALL
+            size_hint_x: None
+            width: self.texture_size[0]
+            valign: "middle"
+
+    # Small fixed gap — the search bar itself is now the flexible element
+    # that grows/shrinks with whatever room the sidebar leaves behind, so
+    # there's no separate flexible spacer competing with it for space.
+    Widget:
+        size_hint_x: None
+        width: dp(16)
+
+    # ── Search bar — icon + text in a fixed-size wrapper, so the
+    # TextInput itself just fills its row normally instead of relying on
+    # pos_hint centering (which TextInput doesn't honor reliably) ───────
+    BoxLayout:
+        size_hint_x: 1
+        size_hint_y: None
+        height: dp(42)
+        padding: [dp(14), dp(0)]
+        spacing: dp(8)
+        canvas.before:
+            Color:
+                rgba: theme.NAV_BG_HOVER
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [theme.RADIUS_MD]
+
+        Icon:
+            name: "search"
+            color: theme.NAV_TEXT_SECONDARY
+            size: dp(16), dp(16)
+            size_hint: None, None
+            pos_hint: {"center_y": 0.5}
+
+        TextInput:
+            id: search_input
+            hint_text: "Search items, or ask a question..."
+            multiline: False
+            background_color: 0, 0, 0, 0
+            foreground_color: theme.NAV_TEXT_PRIMARY
+            hint_text_color: theme.NAV_TEXT_SECONDARY
+            cursor_color: theme.ACCENT_CYAN
+            padding: [dp(0), dp(11)]
+            on_text: root.on_search_text(self.text)
+            on_text_validate: root.on_search_submit(self.text)
+
+    # ── Notification bell ───────────────────────────────────────────
+    NotifBell:
+        has_unread: root.unread_count > 0
+        unread_count: root.unread_count
+        size_hint_x: None
+        width: dp(54)
+        on_release: root.go("notifications")

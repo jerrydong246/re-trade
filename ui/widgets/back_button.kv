@@ -1,0 +1,34 @@
+#:import theme ui.styles.theme
+
+<BackButton>:
+    orientation: "horizontal"
+    size_hint: None, None
+    size: dp(84), dp(34)
+    padding: [dp(10), dp(0)]
+    spacing: dp(6)
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL_ELEVATED
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_MD]
+        Color:
+            rgba: theme.ACCENT_CYAN[0], theme.ACCENT_CYAN[1], theme.ACCENT_CYAN[2], 0.55
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_MD)
+            width: 1.2
+    Icon:
+        name: "back"
+        color: theme.ACCENT_CYAN
+        size: dp(14), dp(14)
+        size_hint: None, None
+        pos_hint: {"center_y": 0.5}
+    Label:
+        text: root.text
+        color: theme.TEXT_PRIMARY
+        font_size: theme.FONT_SIZE_SMALL
+        bold: True
+        halign: "left"
+        valign: "middle"
+        text_size: self.size

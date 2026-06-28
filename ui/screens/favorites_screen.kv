@@ -1,0 +1,41 @@
+#:import theme ui.styles.theme
+
+<FavoritesScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(16), dp(8)]
+            spacing: dp(12)
+            BackButton:
+            Label:
+                text: "FAVORITES"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                text_size: self.size
+
+        Label:
+            id: empty_label
+            text: "No favorites yet.\nTap the favorite button on any listing to save it here."
+            color: theme.TEXT_SECONDARY
+            halign: "center"
+            opacity: 0
+
+        BouncyScrollView:
+            GridLayout:
+                id: favorites_grid
+                cols: theme.grid_columns(self.width)
+                spacing: dp(14)
+                padding: [dp(16), dp(8), dp(16), dp(30)]
+                size_hint_y: None
+                height: self.minimum_height

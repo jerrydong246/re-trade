@@ -1,0 +1,34 @@
+#:import theme ui.styles.theme
+
+<HubConverge>:
+    size_hint_x: None
+    width: dp(100)
+    canvas:
+        Color:
+            rgba: theme.ACCENT_GOLD[0], theme.ACCENT_GOLD[1], theme.ACCENT_GOLD[2], root.hub_pulse * 0.35
+        Ellipse:
+            pos: self.center_x - dp(19), self.center_y - dp(19)
+            size: dp(38), dp(38)
+        Color:
+            rgba: theme.ACCENT_GOLD[0], theme.ACCENT_GOLD[1], theme.ACCENT_GOLD[2], root.left_alpha
+        Ellipse:
+            pos: self.x + (self.center_x - self.x - dp(3.5)) * root.left_travel, self.center_y - dp(3.5)
+            size: dp(7), dp(7)
+        Color:
+            rgba: theme.ACCENT_GOLD[0], theme.ACCENT_GOLD[1], theme.ACCENT_GOLD[2], root.right_alpha
+        Ellipse:
+            pos: self.right - dp(7) - (self.right - self.center_x - dp(3.5)) * root.right_travel, self.center_y - dp(3.5)
+            size: dp(7), dp(7)
+
+    FloatLayout:
+        # BoxLayout (root's base class) ignores pos_hint on its main axis —
+        # without this wrapper the icon packed to the left edge instead of
+        # centering. FloatLayout actually honors pos_hint.
+        size: root.size
+        pos: root.pos
+        Icon:
+            name: "hub"
+            color: theme.ACCENT_GOLD
+            size: dp(30), dp(30)
+            size_hint: None, None
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}

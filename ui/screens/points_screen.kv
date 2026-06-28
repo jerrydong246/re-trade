@@ -1,0 +1,124 @@
+#:import theme ui.styles.theme
+#:import config config
+
+<PointsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(16), dp(8)]
+            spacing: dp(12)
+            BackButton:
+            Label:
+                text: "POINTS"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                text_size: self.size
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(20)
+                spacing: dp(18)
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(100)
+                    padding: dp(16)
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: theme.BG_PANEL
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_LG]
+                        Color:
+                            rgba: theme.BORDER_GLOW
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_LG)
+                            width: 1.2
+                    BoxLayout:
+                        orientation: "vertical"
+                        Label:
+                            text: "Your balance"
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_BODY
+                            halign: "left"
+                            text_size: self.size
+                        Label:
+                            id: balance_label
+                            text: "0 pts"
+                            bold: True
+                            color: theme.ACCENT_GOLD
+                            font_size: theme.FONT_SIZE_TITLE
+                            halign: "left"
+                            text_size: self.size
+                    Button:
+                        text: "Convert an item\nto points"
+                        size_hint_x: None
+                        width: dp(160)
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.TEXT_PRIMARY
+                        halign: "center"
+                        on_release: root.open_convert()
+
+                Label:
+                    text: f"No good trade match? Convert items to points and spend them on anything else — {config.APP_NAME} takes a small cut."
+                    color: theme.TEXT_SECONDARY
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Label:
+                    text: "Buy Points"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_SUBTITLE
+                    size_hint_y: None
+                    height: dp(26)
+                    halign: "left"
+                    text_size: self.size
+
+                HWheelForwardScroll:
+                    size_hint_y: None
+                    height: dp(200)
+                    do_scroll_y: False
+                    BoxLayout:
+                        id: packages_row
+                        size_hint_x: None
+                        width: self.minimum_width
+                        spacing: dp(14)
+
+                Label:
+                    text: "History"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_SUBTITLE
+                    size_hint_y: None
+                    height: dp(26)
+                    halign: "left"
+                    text_size: self.size
+
+                BoxLayout:
+                    id: history_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(4)

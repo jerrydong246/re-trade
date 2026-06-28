@@ -1,0 +1,102 @@
+#:import theme ui.styles.theme
+
+<NotificationRow>:
+    orientation: "horizontal"
+    size_hint_y: None
+    height: dp(64)
+    padding: dp(12)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_MD]
+
+    Label:
+        id: dot
+        text: "*"
+        color: theme.ACCENT_GOLD
+        bold: True
+        size_hint_x: None
+        width: dp(16)
+
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            id: title_label
+            bold: True
+            font_size: theme.FONT_SIZE_BODY
+            halign: "left"
+            valign: "middle"
+            text_size: self.size
+            size_hint_y: None
+            height: dp(22)
+            shorten: True
+        Label:
+            id: body_label
+            color: theme.TEXT_SECONDARY
+            font_size: theme.FONT_SIZE_SMALL
+            halign: "left"
+            valign: "top"
+            text_size: self.size
+            shorten: True
+
+    Button:
+        id: row_btn
+        text: "Mark read"
+        size_hint_x: None
+        width: dp(96)
+        background_normal: ""
+        background_color: theme.BG_PANEL_LIGHT
+        color: theme.ACCENT_CYAN
+        font_size: theme.FONT_SIZE_SMALL
+
+<NotificationsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(16), dp(8)]
+            spacing: dp(8)
+            BackButton:
+            Label:
+                text: "NOTIFICATIONS"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                text_size: self.size
+            Button:
+                text: "Mark all read"
+                size_hint_x: None
+                width: dp(130)
+                background_normal: ""
+                background_color: theme.BG_PANEL_LIGHT
+                color: theme.TEXT_PRIMARY
+                on_release: root.mark_all_read()
+
+        Label:
+            id: empty_label
+            text: "No notifications yet."
+            color: theme.TEXT_SECONDARY
+            halign: "center"
+            opacity: 0
+
+        BouncyScrollView:
+            BoxLayout:
+                id: notifications_box
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+                padding: [dp(16), dp(8), dp(16), dp(30)]

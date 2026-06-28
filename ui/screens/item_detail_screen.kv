@@ -1,0 +1,248 @@
+#:import theme ui.styles.theme
+
+<ClickableLabel@ButtonBehavior+Label>:
+<ClickableThumb@ButtonBehavior+AsyncImage>:
+
+<ItemDetailScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            padding: [dp(14), dp(6)]
+            BackButton:
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(20)
+                spacing: dp(14)
+
+                RoundedImageArea:
+                    size_hint_y: None
+                    height: dp(360)
+                    canvas.before:
+                        Color:
+                            rgba: theme.BG_PANEL_LIGHT
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_LG]
+                    AsyncImage:
+                        id: photo_main
+                        size: self.parent.size
+                        pos: self.parent.pos
+                        allow_stretch: True
+                        keep_ratio: True
+
+                BoxLayout:
+                    id: thumb_row
+                    size_hint_y: None
+                    height: dp(64)
+                    spacing: dp(8)
+
+                Label:
+                    id: name_label
+                    text: ""
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_TITLE
+                    size_hint_y: None
+                    height: dp(32)
+                    halign: "left"
+                    text_size: self.size
+                    shorten: True
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(22)
+                    spacing: dp(10)
+                    Label:
+                        id: category_label
+                        color: theme.ACCENT_CYAN
+                        font_size: theme.FONT_SIZE_SMALL
+                        halign: "left"
+                        text_size: self.size
+                        shorten: True
+                    Label:
+                        id: kind_label
+                        color: theme.ACCENT_MAGENTA
+                        font_size: theme.FONT_SIZE_SMALL
+                        halign: "left"
+                        text_size: self.size
+                        shorten: True
+                    Label:
+                        id: condition_label
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        halign: "right"
+                        text_size: self.size
+                        shorten: True
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(22)
+                    RatingStars:
+                        id: rating_stars
+                    Label:
+                        id: quantity_label
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_x: None
+                        width: self.texture_size[0] + dp(14)
+                    Label:
+                        id: value_label
+                        color: theme.ACCENT_GOLD
+                        bold: True
+                        font_size: theme.FONT_SIZE_BODY
+                        halign: "right"
+                        text_size: self.size
+
+                Label:
+                    id: description_label
+                    color: theme.TEXT_SECONDARY
+                    font_size: theme.FONT_SIZE_BODY
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Label:
+                    id: tags_label
+                    color: theme.ACCENT_MAGENTA
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "left"
+                    size_hint_y: None
+                    height: dp(20)
+                    text_size: self.size
+                    shorten: True
+
+                Label:
+                    id: wants_label
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_BODY
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Label:
+                    id: requirements_label
+                    color: theme.ACCENT_GOLD
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: 0
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(64)
+                    spacing: dp(10)
+                    ItemActionBar:
+                        id: action_bar
+                    AnimatedButton:
+                        id: favorite_btn
+                        text: "+ Add to Favorites"
+                        size_hint_x: None
+                        width: dp(160)
+                        size_hint_y: None
+                        height: dp(48)
+                        pos_hint: {"center_y": 0.5}
+                        background_normal: ""
+                        background_color: 0, 0, 0, 0
+                        color: theme.ACCENT_CYAN
+                        bold: True
+                        on_release: root.toggle_favorite()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+                            Color:
+                                rgba: theme.ACCENT_CYAN[0], theme.ACCENT_CYAN[1], theme.ACCENT_CYAN[2], 0.4
+                            Line:
+                                rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_MD)
+                                width: 1.1
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(78)
+                    spacing: dp(12)
+                    padding: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: theme.BG_PANEL_LIGHT
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_MD]
+
+                    RoundedImageArea:
+                        size_hint_x: None
+                        width: dp(56)
+                        radius: theme.RADIUS_PILL
+                        AsyncImage:
+                            id: seller_avatar
+                            size: self.parent.size
+                            pos: self.parent.pos
+                            allow_stretch: True
+                            keep_ratio: True
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        ClickableLabel:
+                            id: seller_name
+                            text: ""
+                            bold: True
+                            color: theme.ACCENT_CYAN
+                            font_size: theme.FONT_SIZE_SUBTITLE
+                            halign: "left"
+                            text_size: self.size
+                            shorten: True
+                            on_release: root.open_seller_profile()
+                        RatingStars:
+                            id: seller_rating
+
+                    Button:
+                        text: "View Profile"
+                        size_hint_x: None
+                        width: dp(120)
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_ELEVATED
+                        color: theme.TEXT_PRIMARY
+                        on_release: root.open_seller_profile()
+
+                Label:
+                    text: "People also traded for"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_SUBTITLE
+                    size_hint_y: None
+                    height: dp(28)
+                    halign: "left"
+                    text_size: self.size
+
+                HWheelForwardScroll:
+                    size_hint_y: None
+                    height: dp(310)
+                    do_scroll_y: False
+                    BoxLayout:
+                        id: related_row
+                        size_hint_x: None
+                        width: self.minimum_width
+                        spacing: dp(12)

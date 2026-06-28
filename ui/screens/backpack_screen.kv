@@ -1,0 +1,199 @@
+#:import theme ui.styles.theme
+#:import copy ui.copy
+
+<BackpackScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── Vault header ──────────────────────────────────────────────────────
+        BoxLayout:
+            size_hint_y: None
+            height: dp(110)
+            orientation: "vertical"
+            padding: [dp(28), dp(12), dp(28), dp(10)]
+            spacing: dp(8)
+            canvas.before:
+                Color:
+                    rgba: theme.BG_PANEL
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                # subtle top highlight
+                Color:
+                    rgba: theme.ACCENT_CYAN[0], theme.ACCENT_CYAN[1], theme.ACCENT_CYAN[2], 0.18
+                Rectangle:
+                    pos: self.x, self.y + self.height - dp(1.5)
+                    size: self.width, dp(1.5)
+
+            # Title row
+            BoxLayout:
+                size_hint_y: None
+                height: dp(36)
+                spacing: dp(10)
+                BackButton:
+                Label:
+                    text: "My Items"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_TITLE
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                Label:
+                    id: stats_label
+                    text: ""
+                    color: theme.TEXT_DISABLED
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "right"
+                    valign: "middle"
+                    text_size: self.size
+                Button:
+                    text: "+ Add Item"
+                    size_hint_x: None
+                    width: dp(118)
+                    background_normal: ""
+                    background_color: 0, 0, 0, 0
+                    color: theme.BG_DEEP
+                    bold: True
+                    font_size: theme.FONT_SIZE_SMALL
+                    on_release: root.open_add_item()
+                    canvas.before:
+                        Color:
+                            rgba: theme.ACCENT_CYAN
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_MD]
+
+            # Stat chips row
+            BoxLayout:
+                size_hint_y: None
+                height: dp(28)
+                spacing: dp(8)
+
+                # Level chip
+                Label:
+                    id: stat_level
+                    text: "Lv 1  STARTER"
+                    color: theme.ACCENT_CYAN
+                    bold: True
+                    font_size: "9.5sp"
+                    size_hint_x: None
+                    width: self.texture_size[0] + dp(16)
+                    halign: "center"
+                    valign: "middle"
+                    canvas.before:
+                        Color:
+                            rgba: theme.ACCENT_CYAN[0], theme.ACCENT_CYAN[1], theme.ACCENT_CYAN[2], 0.12
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [min(theme.RADIUS_PILL, self.height / 2)]
+                        Color:
+                            rgba: theme.ACCENT_CYAN[0], theme.ACCENT_CYAN[1], theme.ACCENT_CYAN[2], 0.45
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, min(theme.RADIUS_PILL, self.height / 2))
+                            width: 0.6
+
+                # Trade Power chip
+                Label:
+                    id: stat_power
+                    text: "0 Trade Power"
+                    color: theme.ACCENT_GOLD
+                    bold: True
+                    font_size: "9.5sp"
+                    size_hint_x: None
+                    width: self.texture_size[0] + dp(16)
+                    halign: "center"
+                    valign: "middle"
+                    canvas.before:
+                        Color:
+                            rgba: theme.ACCENT_GOLD[0], theme.ACCENT_GOLD[1], theme.ACCENT_GOLD[2], 0.12
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [min(theme.RADIUS_PILL, self.height / 2)]
+                        Color:
+                            rgba: theme.ACCENT_GOLD[0], theme.ACCENT_GOLD[1], theme.ACCENT_GOLD[2], 0.45
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, min(theme.RADIUS_PILL, self.height / 2))
+                            width: 0.6
+
+                # Active Matches chip
+                Label:
+                    id: stat_matches
+                    text: "0 Matches"
+                    color: theme.ACCENT_GREEN
+                    bold: True
+                    font_size: "9.5sp"
+                    size_hint_x: None
+                    width: self.texture_size[0] + dp(16)
+                    halign: "center"
+                    valign: "middle"
+                    canvas.before:
+                        Color:
+                            rgba: theme.ACCENT_GREEN[0], theme.ACCENT_GREEN[1], theme.ACCENT_GREEN[2], 0.12
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [min(theme.RADIUS_PILL, self.height / 2)]
+                        Color:
+                            rgba: theme.ACCENT_GREEN[0], theme.ACCENT_GREEN[1], theme.ACCENT_GREEN[2], 0.45
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, min(theme.RADIUS_PILL, self.height / 2))
+                            width: 0.6
+
+                # Loops chip
+                Label:
+                    id: stat_loops
+                    text: "0 Loops"
+                    color: theme.ACCENT_VIOLET
+                    bold: True
+                    font_size: "9.5sp"
+                    size_hint_x: None
+                    width: self.texture_size[0] + dp(16)
+                    halign: "center"
+                    valign: "middle"
+                    canvas.before:
+                        Color:
+                            rgba: theme.ACCENT_VIOLET[0], theme.ACCENT_VIOLET[1], theme.ACCENT_VIOLET[2], 0.12
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [min(theme.RADIUS_PILL, self.height / 2)]
+                        Color:
+                            rgba: theme.ACCENT_VIOLET[0], theme.ACCENT_VIOLET[1], theme.ACCENT_VIOLET[2], 0.45
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, min(theme.RADIUS_PILL, self.height / 2))
+                            width: 0.6
+
+                Widget:
+
+        # ── Empty state ───────────────────────────────────────────────────────
+        Label:
+            id: empty_label
+            text: copy.HOME_EMPTY_BACKPACK
+            color: theme.TEXT_SECONDARY
+            font_size: theme.FONT_SIZE_BODY
+            halign: "center"
+            valign: "middle"
+            text_size: self.width, None
+            size_hint_y: None
+            height: dp(72) if self.opacity else 0
+            opacity: 0
+
+        # ── Item grid ─────────────────────────────────────────────────────────
+        BouncyScrollView:
+            GridLayout:
+                id: backpack_grid
+                cols: theme.grid_columns(self.width)
+                spacing: dp(18)
+                padding: [dp(28), dp(20), dp(28), dp(48)]
+                size_hint_y: None
+                height: self.minimum_height

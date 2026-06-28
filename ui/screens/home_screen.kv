@@ -1,0 +1,279 @@
+#:import theme ui.styles.theme
+#:import copy ui.copy
+#:import config config
+
+<ClickableAboutLink@ButtonBehavior+Label>:
+
+<SeeAllLink@ButtonBehavior+Label>:
+    color: theme.ACCENT_CYAN
+    font_size: theme.FONT_SIZE_SMALL
+    size_hint_x: None
+    width: self.texture_size[0] + dp(4)
+
+<HomeScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [dp(28), dp(24), dp(28), dp(48)]
+                spacing: dp(32)
+
+                # ══ 1. HERO CARD ══════════════════════════════════════════════
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(196)
+                    padding: [dp(32), dp(28), dp(28), dp(28)]
+                    spacing: dp(24)
+                    canvas.before:
+                        # Soft layered shadow (this card only) — each band
+                        # same x/width as the card, only shifted down, so
+                        # nothing pokes out the sides/top, just a graduated
+                        # band below the bottom edge.
+                        Color:
+                            rgba: 0, 0, 0, 0.06
+                        RoundedRectangle:
+                            pos: self.x, self.y - dp(16)
+                            size: self.size
+                            radius: [theme.RADIUS_XL]
+                        Color:
+                            rgba: 0, 0, 0, 0.08
+                        RoundedRectangle:
+                            pos: self.x, self.y - dp(10)
+                            size: self.size
+                            radius: [theme.RADIUS_XL]
+                        Color:
+                            rgba: 0, 0, 0, 0.12
+                        RoundedRectangle:
+                            pos: self.x, self.y - dp(5)
+                            size: self.size
+                            radius: [theme.RADIUS_XL]
+                        Color:
+                            rgba: theme.BG_PANEL
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_XL]
+                        Color:
+                            rgba: theme.BORDER_SOFT
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_XL)
+                            width: 0.8
+
+                    # Left: tagline + subtitle
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(12)
+                        Label:
+                            text: "Markets crash.\nExchange doesn't."
+                            bold: True
+                            color: theme.TEXT_PRIMARY
+                            font_size: theme.FONT_SIZE_HERO
+                            halign: "left"
+                            valign: "top"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(68)
+                        Label:
+                            text: "No currency required. Trade goods, services, and skills directly."
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_BODY
+                            halign: "left"
+                            valign: "top"
+                            text_size: self.size
+                        ClickableAboutLink:
+                            text: f"What is {config.APP_NAME}? ->"
+                            color: theme.ACCENT_CYAN
+                            font_size: theme.FONT_SIZE_MICRO
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(18)
+                            on_release: root.open_about()
+
+                    # Right: single primary action — everything else now
+                    # lives where it's actually used (Add Item -> Backpack
+                    # header, Discover -> its own section below).
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_x: None
+                        width: dp(176)
+                        AnimatedButton:
+                            text: "+ Add Item"
+                            background_normal: ""
+                            background_color: theme.ACCENT_CYAN
+                            color: theme.BG_DEEP
+                            bold: True
+                            font_size: theme.FONT_SIZE_BODY
+                            size_hint_y: None
+                            height: dp(46)
+                            pos_hint: {"center_y": 0.5}
+                            on_release: root.open_add_item()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.ACCENT_CYAN
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                # ══ 2. AVAILABLE TRADES — 3 color-coded exchange types ═══════
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(20)
+
+                    Label:
+                        text: "Available Trades"
+                        bold: True
+                        color: theme.TEXT_PRIMARY
+                        font_size: theme.FONT_SIZE_TITLE
+                        size_hint_y: None
+                        height: dp(30)
+                        halign: "left"
+                        text_size: self.size
+
+                    # Point exchange
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+                        RowHeader:
+                            accent: theme.TYPE_POINTS
+                            title: "Point exchange — pay Trade Points, take it home"
+                        HWheelForwardScroll:
+                            size_hint_y: None
+                            height: dp(298)
+                            do_scroll_y: False
+                            BoxLayout:
+                                id: points_trade_row
+                                size_hint_x: None
+                                width: self.minimum_width
+                                spacing: dp(14)
+
+                    # Object exchange
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+                        RowHeader:
+                            accent: theme.TYPE_GOODS
+                            title: "Object exchange — you have a direct match"
+                        HWheelForwardScroll:
+                            size_hint_y: None
+                            height: dp(298)
+                            do_scroll_y: False
+                            BoxLayout:
+                                id: object_trade_row
+                                size_hint_x: None
+                                width: self.minimum_width
+                                spacing: dp(14)
+
+                    # Service exchange
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+                        RowHeader:
+                            accent: theme.TYPE_SERVICES
+                            title: "Service exchange — offer a service, get one back"
+                        HWheelForwardScroll:
+                            size_hint_y: None
+                            height: dp(298)
+                            do_scroll_y: False
+                            BoxLayout:
+                                id: service_trade_row
+                                size_hint_x: None
+                                width: self.minimum_width
+                                spacing: dp(14)
+
+                # ══ 3. BACKPACK PREVIEW ═══════════════════════════════════════
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(14)
+
+                    # Header row
+                    RowHeader:
+                        accent: theme.ACCENT_CYAN
+                        title: "Your Backpack"
+                        height: dp(38)
+                        Widget:
+                        AnimatedButton:
+                            text: "+ Add Item"
+                            size_hint_x: None
+                            width: dp(126)
+                            height: dp(34)
+                            background_normal: ""
+                            background_color: theme.ACCENT_CYAN
+                            color: theme.BG_DEEP
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.open_add_item()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.ACCENT_CYAN
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                        Button:
+                            text: "Open My Items ->"
+                            size_hint_x: None
+                            width: dp(150)
+                            background_normal: ""
+                            background_color: (0, 0, 0, 0)
+                            color: theme.ACCENT_CYAN
+                            font_size: theme.FONT_SIZE_SMALL
+                            halign: "right"
+                            on_release: root.open_backpack()
+
+                    # Horizontal carousel
+                    HWheelForwardScroll:
+                        size_hint_y: None
+                        height: dp(342)
+                        do_scroll_y: False
+                        BoxLayout:
+                            id: backpack_preview_row
+                            size_hint_x: None
+                            width: self.minimum_width
+                            spacing: dp(14)
+
+                # ══ 4. DISCOVER — Netflix-style rows of real items by category ══
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(20)
+
+                    Label:
+                        text: "Discover"
+                        bold: True
+                        color: theme.TEXT_PRIMARY
+                        font_size: theme.FONT_SIZE_TITLE
+                        size_hint_y: None
+                        height: dp(30)
+                        halign: "left"
+                        text_size: self.size
+
+                    BoxLayout:
+                        id: discover_rows
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(20)

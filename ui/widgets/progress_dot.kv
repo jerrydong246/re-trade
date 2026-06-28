@@ -1,0 +1,17 @@
+#:import theme ui.styles.theme
+
+<ProgressDot>:
+    size_hint: None, None
+    size: dp(9), dp(9)
+    canvas:
+        PushMatrix
+        Scale:
+            origin: self.center
+            x: root.pop_scale
+            y: root.pop_scale
+        Color:
+            rgba: (root.color_rgb[0], root.color_rgb[1], root.color_rgb[2], 1) if root.active else theme.BG_PANEL_LIGHT
+        Ellipse:
+            pos: self.pos
+            size: self.size
+        PopMatrix

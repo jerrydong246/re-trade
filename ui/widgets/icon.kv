@@ -1,0 +1,24 @@
+#:import theme ui.styles.theme
+
+<Icon>:
+    size_hint: None, None
+    size: dp(18), dp(18)
+
+<IconLabel>:
+    spacing: dp(8)
+    orientation: "horizontal"
+    Icon:
+        name: root.icon_name
+        color: root.icon_color
+        size: root.icon_size, root.icon_size
+        size_hint: None, None
+        pos_hint: {"center_y": 0.5}
+    Label:
+        text: root.text
+        color: root.text_color
+        bold: root.text_bold
+        font_size: root.text_font_size
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+        shorten: True

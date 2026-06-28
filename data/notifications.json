@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cae0dad0473b",
+    "user_id": "local_user",
+    "kind": "system",
+    "title": "Welcome to Exora",
+    "body": "Browse the marketplace, add something to your backpack, and let the AI find your first trade.",
+    "related_id": "",
+    "read": false,
+    "created_at": 1782677428.3964956
+  },
+  {
+    "id": "464125ed134c",
+    "user_id": "local_user",
+    "kind": "trade_status",
+    "title": "Trade accepted",
+    "body": "Drop off your vinyl collection at: Exora Hub — Sector 1, Riverside Locker Wall",
+    "related_id": "67390257b2ee",
+    "read": false,
+    "created_at": 1782677428.3964956
+  },
+  {
+    "id": "9892b3728fd5",
+    "user_id": "local_user",
+    "kind": "points_received",
+    "title": "Starting balance granted",
+    "body": "You received 250 points to get started.",
+    "related_id": "",
+    "read": false,
+    "created_at": 1782677428.3964956
+  },
+  {
+    "id": "dc8d314b451c",
+    "user_id": "trader_5",
+    "kind": "trade_status",
+    "title": "New trade proposal",
+    "body": "Someone proposed a trade for your item.",
+    "related_id": "91d86b603f58",
+    "read": false,
+    "created_at": 1782680633.540101
+  },
+  {
+    "id": "fc14e32a96e2",
+    "user_id": "local_user",
+    "kind": "trade_status",
+    "title": "New trade proposal",
+    "body": "Someone proposed a trade for your item.",
+    "related_id": "91d86b603f58",
+    "read": false,
+    "created_at": 1782680633.5416098
+  }
+]

@@ -1,0 +1,279 @@
+#:import theme ui.styles.theme
+
+<ProfileScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── Header bar ────────────────────────────────────────────────────────
+        BoxLayout:
+            size_hint_y: None
+            height: dp(72)
+            padding: [dp(28), dp(14), dp(28), dp(14)]
+            canvas.before:
+                Color:
+                    rgba: theme.BG_PANEL
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            BoxLayout:
+                orientation: "vertical"
+                spacing: dp(3)
+                Label:
+                    text: "Profile"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_TITLE
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(30)
+                Label:
+                    text: "Trader identity and active items."
+                    color: theme.TEXT_SECONDARY
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(18)
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [dp(28), dp(24), dp(28), dp(48)]
+                spacing: dp(20)
+
+                # ── Identity card ─────────────────────────────────────────────
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(130)
+                    spacing: dp(18)
+                    padding: [dp(20), dp(18), dp(20), dp(18)]
+                    canvas.before:
+                        Color:
+                            rgba: theme.BG_PANEL
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [theme.RADIUS_XL]
+                        Color:
+                            rgba: theme.BORDER_SOFT
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_XL)
+                            width: 0.8
+
+                    AnchorLayout:
+                        size_hint_x: None
+                        width: dp(92)
+                        anchor_y: "center"
+                        AsyncImage:
+                            id: avatar
+                            size_hint: None, None
+                            size: dp(92), dp(92)
+                            allow_stretch: True
+                            keep_ratio: True
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(4)
+                        Label:
+                            id: name_label
+                            bold: True
+                            color: theme.TEXT_PRIMARY
+                            font_size: theme.FONT_SIZE_TITLE
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(28)
+                            shorten: True
+                        Label:
+                            id: bio_label
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_BODY
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(20)
+                            shorten: True
+                        RatingStars:
+                            id: rating_stars
+                            size_hint_y: None
+                            height: dp(18)
+                        Label:
+                            id: verified_label
+                            color: theme.ACCENT_GREEN
+                            font_size: theme.FONT_SIZE_SMALL
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(16)
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_x: None
+                        width: dp(148)
+                        spacing: dp(8)
+                        Label:
+                            id: points_label
+                            color: theme.ACCENT_GOLD
+                            bold: True
+                            font_size: theme.FONT_SIZE_BODY
+                            halign: "center"
+                            valign: "middle"
+                            text_size: self.size
+                            size_hint_y: None
+                            height: dp(22)
+                        AnimatedButton:
+                            id: edit_btn
+                            text: "Settings"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            font_size: theme.FONT_SIZE_SMALL
+                            size_hint_y: None
+                            height: dp(36)
+                            on_release: root.open_settings()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                # ── Quick links (own profile only) ────────────────────────────
+                BoxLayout:
+                    id: quick_links_row
+                    size_hint_y: None
+                    height: dp(50)
+                    spacing: dp(10)
+                    opacity: 0
+
+                    Button:
+                        text: "Saved Items"
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.TEXT_PRIMARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        on_release: root.open_saved()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                    Button:
+                        text: "Trade Points"
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.ACCENT_GOLD
+                        bold: True
+                        font_size: theme.FONT_SIZE_SMALL
+                        on_release: root.open_points()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                    Button:
+                        text: "Notifications"
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.TEXT_PRIMARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        on_release: root.open_notifications()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                # ── Skills ────────────────────────────────────────────────────
+                Label:
+                    id: skills_label
+                    color: theme.TEXT_SECONDARY
+                    font_size: theme.FONT_SIZE_BODY
+                    halign: "left"
+                    valign: "top"
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    shorten: False
+
+                # ── Looking for / Offering / Social — trader-to-trader info ────
+                BoxLayout:
+                    id: trade_info_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(4)
+                    padding: [0, dp(4), 0, dp(4)]
+
+                    Label:
+                        id: looking_for_label
+                        color: theme.TYPE_GOODS
+                        font_size: theme.FONT_SIZE_BODY
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] if self.text else 0
+
+                    Label:
+                        id: offering_label
+                        color: theme.TYPE_SERVICES
+                        font_size: theme.FONT_SIZE_BODY
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] if self.text else 0
+
+                    Label:
+                        id: social_links_label
+                        color: theme.TEXT_DISABLED
+                        font_size: theme.FONT_SIZE_SMALL
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] if self.text else 0
+
+                # ── Active Items ──────────────────────────────────────────────
+                Label:
+                    text: "Active Items"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_SUBTITLE
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(28)
+
+                GridLayout:
+                    id: listings_grid
+                    cols: theme.grid_columns(self.width)
+                    spacing: dp(16)
+                    size_hint_y: None
+                    height: self.minimum_height

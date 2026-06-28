@@ -1,0 +1,24 @@
+#:import theme ui.styles.theme
+
+<RowHeader>:
+    size_hint_y: None
+    height: dp(26)
+    spacing: dp(8)
+    Widget:
+        size_hint_x: None
+        width: dp(5)
+        canvas.before:
+            Color:
+                rgba: root.accent
+            RoundedRectangle:
+                pos: self.x, self.y + dp(2)
+                size: dp(5), self.height - dp(4)
+                radius: [dp(2.5)]
+    Label:
+        text: root.title
+        bold: True
+        color: theme.TEXT_PRIMARY
+        font_size: theme.FONT_SIZE_SUBTITLE
+        halign: "left"
+        valign: "middle"
+        text_size: self.size

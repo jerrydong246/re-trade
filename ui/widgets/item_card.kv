@@ -1,0 +1,236 @@
+#:import theme ui.styles.theme
+
+<ClickablePhoto@ButtonBehavior+AsyncImage>:
+
+<ItemCard>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(288)
+    padding: dp(0)
+    spacing: dp(0)
+    on_release: root.on_press_card()
+
+    canvas.before:
+        # Card surface — flat fill, no offset fake-shadow (a hard-edged
+        # duplicate rounded-rect behind the card reads as a stray dark
+        # corner/line poking out rather than a soft shadow — Kivy's canvas
+        # has no blur, so the border outline below carries the separation
+        # from the page instead).
+        Color:
+            rgba: theme.CARD_SURFACE
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_LG]
+
+    # Border/aura/highlight live in canvas.after (not .before) — the photo
+    # is a child widget that paints on top of canvas.before, so a border
+    # drawn there gets visually erased wherever the photo overlaps the
+    # card edge (the whole top edge, since the photo sits flush at the
+    # top with no inset). canvas.after paints after every child, so it
+    # always stays on top and fully visible.
+    canvas.after:
+        # ── Layer 4: type aura — alpha animated on hover (Phase 10b) ──────
+        # Contour is colored by trade type (Goods=orange, Services=turquoise),
+        # not category — category identity stays on the small chip instead.
+        Color:
+            rgba: root.kind_color[0], root.kind_color[1], root.kind_color[2], root.cat_glow_alpha
+        Line:
+            rounded_rectangle: (self.x - dp(1.5), self.y - dp(1.5), self.width + dp(3), self.height + dp(3), theme.RADIUS_LG + 2)
+            width: 2.2
+        # ── Layer 5: type border (card frame identity) ────────────────────
+        Color:
+            rgba: root.kind_color[0], root.kind_color[1], root.kind_color[2], 0.85
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_LG)
+            width: 2.2
+        # ── Layer 6: match glow (only active when trade available) ────────
+        Color:
+            rgba: theme.BORDER_MATCH if root.is_matched else (0, 0, 0, 0)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_LG)
+            width: 1.6
+        # ── Layer 7: top highlight bar (glass edge — type-tinted) ─────────
+        Color:
+            rgba: root.kind_color[0], root.kind_color[1], root.kind_color[2], 0.30
+        RoundedRectangle:
+            pos: self.x + dp(4), self.y + self.height - dp(2.5)
+            size: self.width - dp(8), dp(2.5)
+            radius: [theme.RADIUS_LG, theme.RADIUS_LG, 0, 0]
+
+    # ── Image area ────────────────────────────────────────────────────────────
+    RoundedImageArea:
+        size_hint_y: None
+        height: dp(140)
+
+        # Photo (tappable)
+        ClickablePhoto:
+            size: self.parent.size
+            pos: self.parent.pos
+            source: root.photo_source
+            allow_stretch: True
+            keep_ratio: True
+            on_release: root.on_press_card()
+            canvas.before:
+                # Placeholder bg while image loads
+                Color:
+                    rgba: theme.CARD_SURFACE
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_LG]
+
+        # Category chip — bottom-left, outlined only, not filled
+        Label:
+            text: root.category_text
+            color: root.cat_color[0], root.cat_color[1], root.cat_color[2], 1
+            bold: True
+            font_size: "9sp"
+            size_hint: None, None
+            size: self.texture_size[0] + dp(14), dp(20)
+            pos: dp(9), dp(9)
+            halign: "left"
+            valign: "middle"
+            canvas.before:
+                Color:
+                    rgba: theme.CARD_SURFACE[0], theme.CARD_SURFACE[1], theme.CARD_SURFACE[2], 0.75
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_SM]
+                Color:
+                    rgba: root.cat_color[0], root.cat_color[1], root.cat_color[2], 0.85
+                Line:
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_SM)
+                    width: 1.1
+
+        # State chip — top-right, outlined only (MATCH FOUND / IN TRADE / READY)
+        Label:
+            text: root.card_state_text
+            color: root.card_state_color[0], root.card_state_color[1], root.card_state_color[2], 1
+            bold: True
+            font_size: "8.5sp"
+            size_hint: None, None
+            size: self.texture_size[0] + dp(14), dp(20)
+            pos: self.parent.width - self.width - dp(9), self.parent.height - dp(27)
+            halign: "center"
+            valign: "middle"
+            opacity: 1 if root.card_state_text else 0
+            canvas.before:
+                Color:
+                    rgba: theme.CARD_SURFACE[0], theme.CARD_SURFACE[1], theme.CARD_SURFACE[2], 0.75
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_SM]
+                Color:
+                    rgba: root.card_state_color[0], root.card_state_color[1], root.card_state_color[2], 0.85
+                Line:
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_SM)
+                    width: 1.1
+
+    # ── Info area ─────────────────────────────────────────────────────────────
+    BoxLayout:
+        orientation: "vertical"
+        padding: [dp(13), dp(9), dp(13), dp(11)]
+        spacing: dp(4)
+
+        # Item name (title only — kind/condition row removed, was redundant
+        # with the category chip already shown on the photo)
+        Label:
+            text: root.name
+            bold: True
+            color: theme.TEXT_PRIMARY
+            font_size: theme.FONT_SIZE_BODY
+            size_hint_y: None
+            height: dp(22)
+            halign: "left"
+            valign: "middle"
+            text_size: self.size
+            shorten: True
+
+        # Description (one line)
+        Label:
+            text: root.description
+            color: theme.TEXT_SECONDARY
+            font_size: theme.FONT_SIZE_SMALL
+            halign: "left"
+            valign: "top"
+            text_size: self.size
+            shorten: True
+            shorten_from: "right"
+            size_hint_y: None
+            height: dp(17)
+
+        # What the owner wants in return — only shown when set, so a buyer
+        # doesn't have to open the item just to learn this.
+        Label:
+            text: ("Wants: " + root.wants_text) if root.wants_text else ""
+            color: root.kind_color
+            font_size: theme.FONT_SIZE_MICRO
+            halign: "left"
+            valign: "top"
+            text_size: self.size
+            shorten: True
+            shorten_from: "right"
+            size_hint_y: None
+            height: dp(15) if root.wants_text else 0
+            opacity: 1 if root.wants_text else 0
+
+        # Trade Points + trust rating + match count
+        BoxLayout:
+            size_hint_y: None
+            height: dp(20)
+            spacing: dp(4)
+            Label:
+                text: str(root.value_points) + " TP"
+                color: theme.TYPE_POINTS
+                font_size: theme.FONT_SIZE_SMALL
+                bold: True
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                size_hint_x: None
+                width: dp(60)
+            RatingStars:
+                rating: root.rating_avg
+                count: root.rating_count
+                color: theme.ACCENT_GOLD
+                font_size: "8.5sp"
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+            Label:
+                text: root.match_count_text
+                color: theme.ACCENT_GREEN
+                bold: True
+                font_size: "9.5sp"
+                halign: "right"
+                valign: "middle"
+                size_hint_x: None
+                width: (self.texture_size[0] + dp(4)) if root.match_count_text else 0
+                opacity: 1 if root.match_count_text else 0
+
+        # Primary CTA — single button, category-accented when matched
+        Button:
+            text: root.cta_text
+            size_hint_y: None
+            height: dp(37)
+            background_normal: ""
+            background_color: 0, 0, 0, 0
+            color: theme.BG_DEEP if root.is_matched else (root.kind_color[0], root.kind_color[1], root.kind_color[2], 1)
+            bold: root.is_matched
+            font_size: theme.FONT_SIZE_SMALL
+            on_release: root.on_press_primary()
+            canvas.before:
+                Color:
+                    rgba: theme.ACCENT_CYAN if root.is_matched else (root.kind_color[0], root.kind_color[1], root.kind_color[2], 0.12)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: root.kind_color[0], root.kind_color[1], root.kind_color[2], 0.45 if not root.is_matched else 0
+                Line:
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_MD)
+                    width: 1.0

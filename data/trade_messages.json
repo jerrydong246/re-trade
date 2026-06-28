@@ -1,0 +1,121 @@
+[
+  {
+    "id": "dc5d0c74ecd5",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "hi wanna talk",
+    "created_at": 1782617565.0334563
+  },
+  {
+    "id": "3c927f20426a",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "its about the trade",
+    "created_at": 1782617575.4781365
+  },
+  {
+    "id": "4626881d781f",
+    "thread_key": "local_user__trader_2__fake_listing_id",
+    "sender_id": "local_user",
+    "text": "Hey, is this still available?",
+    "created_at": 1782638717.3797114
+  },
+  {
+    "id": "276d48bc844d",
+    "thread_key": "local_user__trader_2__fake_listing_id",
+    "sender_id": "trader_2",
+    "text": "Fair offer. Let me think about it for a bit.",
+    "created_at": 1782638717.3837488
+  },
+  {
+    "id": "dfcd6793b4aa",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "yea what",
+    "created_at": 1782641615.7104778
+  },
+  {
+    "id": "ddd79866010f",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "trader_1",
+    "text": "That works for me. Want to send a formal proposal?",
+    "created_at": 1782641616.8408177
+  },
+  {
+    "id": "f98b133de050",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "hi wanna talk",
+    "created_at": 1782642053.1889153
+  },
+  {
+    "id": "285621b867c3",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "trader_1",
+    "text": "yea what",
+    "created_at": 1782642053.1911662
+  },
+  {
+    "id": "39a08e7810a7",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "hi wanna talk",
+    "created_at": 1782642555.3830197
+  },
+  {
+    "id": "c3eddfa6d1e6",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "trader_1",
+    "text": "yea what",
+    "created_at": 1782642555.3845308
+  },
+  {
+    "id": "8ae4607e66ed",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "hi",
+    "created_at": 1782643531.9790165
+  },
+  {
+    "id": "3ad532c61d60",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "trader_1",
+    "text": "That works for me. Want to send a formal proposal?",
+    "created_at": 1782643534.0131679
+  },
+  {
+    "id": "b3c17d7245bd",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "hi",
+    "created_at": 1782652176.8805661
+  },
+  {
+    "id": "71191244dc58",
+    "thread_key": "local_user__trader_2__fake_listing_id",
+    "sender_id": "local_user",
+    "text": "thoughts?",
+    "created_at": 1782653109.53036
+  },
+  {
+    "id": "f01698c37de1",
+    "thread_key": "local_user__trader_2__fake_listing_id",
+    "sender_id": "trader_2",
+    "text": "Fair offer. Let me think about it for a bit.",
+    "created_at": 1782653111.486506
+  },
+  {
+    "id": "5416725c0794",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "Is this still available?",
+    "created_at": 1782677328.6405754
+  },
+  {
+    "id": "7f4878d1a27f",
+    "thread_key": "local_user__trader_1__416fbe26232c",
+    "sender_id": "local_user",
+    "text": "Is this still available?",
+    "created_at": 1782677376.1802762
+  }
+]

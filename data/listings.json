@@ -1,0 +1,1759 @@
+[
+  {
+    "id": "7fd80282dce2",
+    "owner_id": "trader_1",
+    "name": "Salvaged Vintage Camera",
+    "description": "Salvaged Vintage Camera, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "good",
+    "tags": [
+      "photography",
+      "vintage",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_0_front.png",
+      "assets\\images\\mock\\item_0_side.png",
+      "assets\\images\\mock\\item_0_detail.png"
+    ],
+    "status": "available",
+    "wants": "Looking for a synthesizer or audio gear.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677424.9920294,
+    "favorite": false
+  },
+  {
+    "id": "94b6cbfac164",
+    "owner_id": "trader_1",
+    "name": "Neural Noise-Cancelling Headphones",
+    "description": "Neural Noise-Cancelling Headphones, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "like_new",
+    "tags": [
+      "electronics",
+      "audio"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_1_front.png",
+      "assets\\images\\mock\\item_1_side.png",
+      "assets\\images\\mock\\item_1_detail.png"
+    ],
+    "status": "available",
+    "wants": "Want anything music-related — vinyl, an instrument, studio gear.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.0489254,
+    "favorite": false
+  },
+  {
+    "id": "1227c3a2e58c",
+    "owner_id": "trader_4",
+    "name": "Haptic Mechanical Keyboard",
+    "description": "Haptic Mechanical Keyboard, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "good",
+    "tags": [
+      "electronics",
+      "gaming"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_2_front.png",
+      "assets\\images\\mock\\item_2_side.png",
+      "assets\\images\\mock\\item_2_detail.png"
+    ],
+    "status": "available",
+    "wants": "Looking for books or board games.",
+    "wants_tags": [
+      "books"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.1064906,
+    "favorite": false
+  },
+  {
+    "id": "ee95d58b47cb",
+    "owner_id": "trader_6",
+    "name": "Recon Drone with Camera",
+    "description": "Recon Drone with Camera, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "good",
+    "tags": [
+      "electronics",
+      "photography"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_3_front.png",
+      "assets\\images\\mock\\item_3_side.png",
+      "assets\\images\\mock\\item_3_detail.png"
+    ],
+    "status": "available",
+    "wants": "VR headset or gaming console.",
+    "wants_tags": [
+      "games"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.1602159,
+    "favorite": false
+  },
+  {
+    "id": "8d318b686c44",
+    "owner_id": "trader_1",
+    "name": "Solar Charging Power Bank",
+    "description": "Solar Charging Power Bank, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "new",
+    "tags": [
+      "electronics",
+      "energy"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_4_front.png",
+      "assets\\images\\mock\\item_4_side.png",
+      "assets\\images\\mock\\item_4_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or fabrication gear.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.2165456,
+    "favorite": false
+  },
+  {
+    "id": "4aafb201c2d8",
+    "owner_id": "trader_6",
+    "name": "AR Smart Glasses (cracked lens, still works)",
+    "description": "AR Smart Glasses (cracked lens, still works), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "fair",
+    "tags": [
+      "electronics",
+      "wearable"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_5_front.png",
+      "assets\\images\\mock\\item_5_side.png",
+      "assets\\images\\mock\\item_5_detail.png"
+    ],
+    "status": "available",
+    "wants": "Other wearables or small electronics.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.2810752,
+    "favorite": false
+  },
+  {
+    "id": "bc8f48553b09",
+    "owner_id": "trader_4",
+    "name": "Modular Standing Desk Pod",
+    "description": "Modular Standing Desk Pod, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "home",
+    "condition": "good",
+    "tags": [
+      "furniture",
+      "home"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_6_front.png",
+      "assets\\images\\mock\\item_6_side.png",
+      "assets\\images\\mock\\item_6_detail.png"
+    ],
+    "status": "available",
+    "wants": "An ergonomic chair or monitor.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.3420577,
+    "favorite": false
+  },
+  {
+    "id": "a953a94b2a58",
+    "owner_id": "trader_5",
+    "name": "Induction Cookware Set",
+    "description": "Induction Cookware Set, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "home",
+    "condition": "good",
+    "tags": [
+      "kitchen",
+      "home"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_7_front.png",
+      "assets\\images\\mock\\item_7_side.png",
+      "assets\\images\\mock\\item_7_detail.png"
+    ],
+    "status": "available",
+    "wants": "Garden produce or home-cooked trades.",
+    "wants_tags": [
+      "food"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.4087486,
+    "favorite": false
+  },
+  {
+    "id": "51365214426f",
+    "owner_id": "trader_5",
+    "name": "Adaptive Smart-Glow Lamp Set",
+    "description": "Adaptive Smart-Glow Lamp Set, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "home",
+    "condition": "new",
+    "tags": [
+      "home",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_8_front.png",
+      "assets\\images\\mock\\item_8_side.png",
+      "assets\\images\\mock\\item_8_detail.png"
+    ],
+    "status": "pending",
+    "wants": "Other smart-home gear.",
+    "wants_tags": [
+      "home"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 1,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.4802976,
+    "favorite": false
+  },
+  {
+    "id": "a217afe738a2",
+    "owner_id": "trader_4",
+    "name": "Compact Water Reclaimer Unit",
+    "description": "Compact Water Reclaimer Unit, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "home",
+    "condition": "good",
+    "tags": [
+      "home",
+      "sustainability"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_9_front.png",
+      "assets\\images\\mock\\item_9_side.png",
+      "assets\\images\\mock\\item_9_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or other home tech.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.5354996,
+    "favorite": false
+  },
+  {
+    "id": "ae0db854ef8f",
+    "owner_id": "trader_5",
+    "name": "Vertical Hydroponic Grow Rack",
+    "description": "Vertical Hydroponic Grow Rack, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "home",
+    "condition": "like_new",
+    "tags": [
+      "home",
+      "garden"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_10_front.png",
+      "assets\\images\\mock\\item_10_side.png",
+      "assets\\images\\mock\\item_10_detail.png"
+    ],
+    "status": "available",
+    "wants": "Seedlings or garden gear.",
+    "wants_tags": [
+      "food"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.590774,
+    "favorite": false
+  },
+  {
+    "id": "96267db3b672",
+    "owner_id": "trader_7",
+    "name": "Reclaimed Leather Jacket",
+    "description": "Reclaimed Leather Jacket, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "fashion",
+    "condition": "good",
+    "tags": [
+      "fashion",
+      "vintage"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_11_front.png",
+      "assets\\images\\mock\\item_11_side.png",
+      "assets\\images\\mock\\item_11_detail.png"
+    ],
+    "status": "available",
+    "wants": "Another statement jacket, my size (M).",
+    "wants_tags": [
+      "fashion"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.6526282,
+    "favorite": false
+  },
+  {
+    "id": "0b567fa38f37",
+    "owner_id": "trader_7",
+    "name": "Auto-Lacing Sneakers (barely worn)",
+    "description": "Auto-Lacing Sneakers (barely worn), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "fashion",
+    "condition": "like_new",
+    "tags": [
+      "fashion"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_12_front.png",
+      "assets\\images\\mock\\item_12_side.png",
+      "assets\\images\\mock\\item_12_detail.png"
+    ],
+    "status": "available",
+    "wants": "Open to games or collectibles.",
+    "wants_tags": [
+      "games"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.7202022,
+    "favorite": false
+  },
+  {
+    "id": "9433b2f5d5c3",
+    "owner_id": "trader_2",
+    "name": "Salvaged Denim Jacket",
+    "description": "Salvaged Denim Jacket, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "fashion",
+    "condition": "fair",
+    "tags": [
+      "fashion",
+      "vintage"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_13_front.png",
+      "assets\\images\\mock\\item_13_side.png",
+      "assets\\images\\mock\\item_13_detail.png"
+    ],
+    "status": "available",
+    "wants": "Music gear or vinyl.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.7773564,
+    "favorite": false
+  },
+  {
+    "id": "c529f10926fd",
+    "owner_id": "trader_3",
+    "name": "Thermo-Weave Winter Coat",
+    "description": "Thermo-Weave Winter Coat, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "fashion",
+    "condition": "good",
+    "tags": [
+      "fashion"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_14_front.png",
+      "assets\\images\\mock\\item_14_side.png",
+      "assets\\images\\mock\\item_14_detail.png"
+    ],
+    "status": "available",
+    "wants": "Winter sports gear.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.8351412,
+    "favorite": false
+  },
+  {
+    "id": "99df1fbc0e45",
+    "owner_id": "trader_3",
+    "name": "Mountain Bike",
+    "description": "Mountain Bike, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "sports",
+    "condition": "good",
+    "tags": [
+      "sports",
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_15_front.png",
+      "assets\\images\\mock\\item_15_side.png",
+      "assets\\images\\mock\\item_15_detail.png"
+    ],
+    "status": "available",
+    "wants": "Open to a road bike or camera gear.",
+    "wants_tags": [
+      "photography"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.9012568,
+    "favorite": false
+  },
+  {
+    "id": "a111780ef8c0",
+    "owner_id": "trader_3",
+    "name": "Smart-Fin Surfboard",
+    "description": "Smart-Fin Surfboard, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "sports",
+    "condition": "good",
+    "tags": [
+      "sports",
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_16_front.png",
+      "assets\\images\\mock\\item_16_side.png",
+      "assets\\images\\mock\\item_16_detail.png"
+    ],
+    "status": "available",
+    "wants": "A bike rack or roof box.",
+    "wants_tags": [
+      "vehicles"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677425.9596422,
+    "favorite": false
+  },
+  {
+    "id": "898aeb69b4e0",
+    "owner_id": "trader_3",
+    "name": "Climbing Harness + Nano-Grip Rack",
+    "description": "Climbing Harness + Nano-Grip Rack, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "sports",
+    "condition": "good",
+    "tags": [
+      "sports",
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_17_front.png",
+      "assets\\images\\mock\\item_17_side.png",
+      "assets\\images\\mock\\item_17_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or gear bags.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.021201,
+    "favorite": false
+  },
+  {
+    "id": "f1369a550777",
+    "owner_id": "trader_9",
+    "name": "Bio-Sense Yoga Mat + Block Set",
+    "description": "Bio-Sense Yoga Mat + Block Set, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "sports",
+    "condition": "new",
+    "tags": [
+      "sports",
+      "fitness"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_18_front.png",
+      "assets\\images\\mock\\item_18_side.png",
+      "assets\\images\\mock\\item_18_detail.png"
+    ],
+    "status": "available",
+    "wants": "Books on mindfulness or fitness.",
+    "wants_tags": [
+      "books"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.0724525,
+    "favorite": false
+  },
+  {
+    "id": "69642df229b7",
+    "owner_id": "trader_8",
+    "name": "Electric Hover-Skates",
+    "description": "Electric Hover-Skates, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "sports",
+    "condition": "good",
+    "tags": [
+      "sports",
+      "vehicles"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_19_front.png",
+      "assets\\images\\mock\\item_19_side.png",
+      "assets\\images\\mock\\item_19_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or repair gear.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.1251466,
+    "favorite": false
+  },
+  {
+    "id": "c7efcc0de589",
+    "owner_id": "trader_9",
+    "name": "Pre-Collapse Sci-Fi Paperback Bundle (20 books)",
+    "description": "Pre-Collapse Sci-Fi Paperback Bundle (20 books), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "books_media",
+    "condition": "good",
+    "tags": [
+      "books",
+      "scifi"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_20_front.png",
+      "assets\\images\\mock\\item_20_side.png",
+      "assets\\images\\mock\\item_20_detail.png"
+    ],
+    "status": "available",
+    "wants": "Small electronics or a tablet.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.1781852,
+    "favorite": false
+  },
+  {
+    "id": "636774685487",
+    "owner_id": "trader_2",
+    "name": "Vinyl Record Archive (40 records)",
+    "description": "Vinyl Record Archive (40 records), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "books_media",
+    "condition": "good",
+    "tags": [
+      "music",
+      "vintage"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_21_front.png",
+      "assets\\images\\mock\\item_21_side.png",
+      "assets\\images\\mock\\item_21_detail.png"
+    ],
+    "status": "available",
+    "wants": "A turntable or audio gear.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.242042,
+    "favorite": false
+  },
+  {
+    "id": "915cc8d49e50",
+    "owner_id": "trader_7",
+    "name": "Holo-Board Game Bundle",
+    "description": "Holo-Board Game Bundle, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "books_media",
+    "condition": "good",
+    "tags": [
+      "games",
+      "books"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_22_front.png",
+      "assets\\images\\mock\\item_22_side.png",
+      "assets\\images\\mock\\item_22_detail.png"
+    ],
+    "status": "available",
+    "wants": "Furniture or home decor.",
+    "wants_tags": [
+      "home"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.2935781,
+    "favorite": false
+  },
+  {
+    "id": "decbd7560d39",
+    "owner_id": "trader_7",
+    "name": "Augmented Graphic Novel Box Set",
+    "description": "Augmented Graphic Novel Box Set, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "books_media",
+    "condition": "like_new",
+    "tags": [
+      "books"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_23_front.png",
+      "assets\\images\\mock\\item_23_side.png",
+      "assets\\images\\mock\\item_23_detail.png"
+    ],
+    "status": "available",
+    "wants": "Clothes my size (L).",
+    "wants_tags": [
+      "fashion"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.3441556,
+    "favorite": false
+  },
+  {
+    "id": "95b7742516f5",
+    "owner_id": "trader_6",
+    "name": "Cordless Drill Set",
+    "description": "Cordless Drill Set, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "tools_diy",
+    "condition": "good",
+    "tags": [
+      "tools"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_24_front.png",
+      "assets\\images\\mock\\item_24_side.png",
+      "assets\\images\\mock\\item_24_detail.png"
+    ],
+    "status": "available",
+    "wants": "Furniture or home goods.",
+    "wants_tags": [
+      "home"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.3926494,
+    "favorite": false
+  },
+  {
+    "id": "0e46a1ce091d",
+    "owner_id": "trader_6",
+    "name": "Laser-Guided Table Saw",
+    "description": "Laser-Guided Table Saw, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "tools_diy",
+    "condition": "fair",
+    "tags": [
+      "tools"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_25_front.png",
+      "assets\\images\\mock\\item_25_side.png",
+      "assets\\images\\mock\\item_25_detail.png"
+    ],
+    "status": "available",
+    "wants": "A trailer hitch or vehicle gear.",
+    "wants_tags": [
+      "vehicles"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.4433715,
+    "favorite": false
+  },
+  {
+    "id": "1b1bbee9ffc1",
+    "owner_id": "trader_6",
+    "name": "Desktop Nano-Printer (used, fully working)",
+    "description": "Desktop Nano-Printer (used, fully working), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "tools_diy",
+    "condition": "good",
+    "tags": [
+      "tools",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_26_front.png",
+      "assets\\images\\mock\\item_26_side.png",
+      "assets\\images\\mock\\item_26_detail.png"
+    ],
+    "status": "available",
+    "wants": "Audio gear or instruments.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.502,
+    "favorite": false
+  },
+  {
+    "id": "4bf4e765e789",
+    "owner_id": "trader_8",
+    "name": "Auto-Sorting Tool Chest (full)",
+    "description": "Auto-Sorting Tool Chest (full), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "tools_diy",
+    "condition": "good",
+    "tags": [
+      "tools"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_27_front.png",
+      "assets\\images\\mock\\item_27_side.png",
+      "assets\\images\\mock\\item_27_detail.png"
+    ],
+    "status": "available",
+    "wants": "Sports or outdoor gear.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.5595622,
+    "favorite": false
+  },
+  {
+    "id": "77ea66043dc3",
+    "owner_id": "trader_6",
+    "name": "Drone Repair Kit + Spare Rotors",
+    "description": "Drone Repair Kit + Spare Rotors, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "tools_diy",
+    "condition": "good",
+    "tags": [
+      "tools",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_28_front.png",
+      "assets\\images\\mock\\item_28_side.png",
+      "assets\\images\\mock\\item_28_detail.png"
+    ],
+    "status": "available",
+    "wants": "Drone parts or small electronics.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.6125634,
+    "favorite": false
+  },
+  {
+    "id": "ceb5e4f696f7",
+    "owner_id": "trader_5",
+    "name": "Home-Cooked Meal Swap",
+    "description": "Home-Cooked Meal Swap — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "food_garden",
+    "condition": "good",
+    "tags": [
+      "food",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_29_front.png",
+      "assets\\images\\mock\\item_29_side.png",
+      "assets\\images\\mock\\item_29_detail.png"
+    ],
+    "status": "available",
+    "wants": "A baking lesson or fresh produce.",
+    "wants_tags": [
+      "food"
+    ],
+    "requirements": "None — just tell me your allergies.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.6681979,
+    "favorite": false
+  },
+  {
+    "id": "b157f0fd75f7",
+    "owner_id": "trader_5",
+    "name": "Bag of Vat-Grown Potatoes",
+    "description": "12 perfectly boiled potatoes, lightly salted, still faintly warm with the steam of unrealized potential. Each one boiled with intention. I have made too many.",
+    "kind": "good",
+    "category": "food_garden",
+    "condition": "fair",
+    "tags": [
+      "food",
+      "questionable life choices"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_30_front.png",
+      "assets\\images\\mock\\item_30_side.png",
+      "assets\\images\\mock\\item_30_detail.png"
+    ],
+    "status": "available",
+    "wants": "Genuinely anything. A sock. A compliment.",
+    "wants_tags": [
+      "questionable life choices"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.7222655,
+    "favorite": false
+  },
+  {
+    "id": "c5c9d64809bd",
+    "owner_id": "trader_5",
+    "name": "Hydroponic Tomato Seedlings (12)",
+    "description": "Hydroponic Tomato Seedlings (12), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "food_garden",
+    "condition": "new",
+    "tags": [
+      "plants",
+      "food"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_31_front.png",
+      "assets\\images\\mock\\item_31_side.png",
+      "assets\\images\\mock\\item_31_detail.png"
+    ],
+    "status": "available",
+    "wants": "Other seedlings or garden tools.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.7765346,
+    "favorite": false
+  },
+  {
+    "id": "dfc9a065418a",
+    "owner_id": "trader_5",
+    "name": "Rooftop Hydro-Hive Honey (6 jars)",
+    "description": "Rooftop Hydro-Hive Honey (6 jars), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "food_garden",
+    "condition": "new",
+    "tags": [
+      "food"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_32_front.png",
+      "assets\\images\\mock\\item_32_side.png",
+      "assets\\images\\mock\\item_32_detail.png"
+    ],
+    "status": "available",
+    "wants": "Garden tools.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 1,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.8302073,
+    "favorite": false
+  },
+  {
+    "id": "11a9aa76c316",
+    "owner_id": "trader_5",
+    "name": "Nutrient-Synth Ration Pack (10 meals)",
+    "description": "Nutrient-Synth Ration Pack (10 meals), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "food_garden",
+    "condition": "new",
+    "tags": [
+      "food"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_33_front.png",
+      "assets\\images\\mock\\item_33_side.png",
+      "assets\\images\\mock\\item_33_detail.png"
+    ],
+    "status": "available",
+    "wants": "Garden tools or seedlings.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.8820748,
+    "favorite": false
+  },
+  {
+    "id": "a22832f3840c",
+    "owner_id": "trader_4",
+    "name": "Holo-Interface Design Session",
+    "description": "Holo-Interface Design Session — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "services",
+    "condition": "good",
+    "tags": [
+      "design",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_34_front.png",
+      "assets\\images\\mock\\item_34_side.png",
+      "assets\\images\\mock\\item_34_detail.png"
+    ],
+    "status": "available",
+    "wants": "Logo design or copywriting help in return.",
+    "wants_tags": [
+      "fashion"
+    ],
+    "requirements": "Have a clear idea of your site's purpose before booking.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.9341118,
+    "favorite": false
+  },
+  {
+    "id": "51620366e6b4",
+    "owner_id": "trader_9",
+    "name": "Spanish Tutoring (5 sessions)",
+    "description": "Spanish Tutoring (5 sessions) — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "services",
+    "condition": "good",
+    "tags": [
+      "education",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_35_front.png",
+      "assets\\images\\mock\\item_35_side.png",
+      "assets\\images\\mock\\item_35_detail.png"
+    ],
+    "status": "available",
+    "wants": "French or Japanese tutoring in exchange.",
+    "wants_tags": [
+      "education"
+    ],
+    "requirements": "Beginner-friendly, no prerequisites.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677426.987214,
+    "favorite": false
+  },
+  {
+    "id": "828f7145e828",
+    "owner_id": "trader_3",
+    "name": "Personal Training (4-pack)",
+    "description": "Personal Training (4-pack) — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "services",
+    "condition": "good",
+    "tags": [
+      "fitness",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_36_front.png",
+      "assets\\images\\mock\\item_36_side.png",
+      "assets\\images\\mock\\item_36_detail.png"
+    ],
+    "status": "available",
+    "wants": "Music lessons or gear.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "Please disclose any injuries beforehand.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 1,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.0405152,
+    "favorite": false
+  },
+  {
+    "id": "65118e0503b6",
+    "owner_id": "trader_4",
+    "name": "Resume / CV Rewrite",
+    "description": "Resume / CV Rewrite — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "services",
+    "condition": "good",
+    "tags": [
+      "career",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_37_front.png",
+      "assets\\images\\mock\\item_37_side.png",
+      "assets\\images\\mock\\item_37_detail.png"
+    ],
+    "status": "available",
+    "wants": "Small electronics or gadgets.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "Send your current resume + target role.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.0911872,
+    "favorite": false
+  },
+  {
+    "id": "deb09ef9c5d8",
+    "owner_id": "trader_6",
+    "name": "Drone Repair & Calibration",
+    "description": "Drone Repair & Calibration — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "services",
+    "condition": "good",
+    "tags": [
+      "tools",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_38_front.png",
+      "assets\\images\\mock\\item_38_side.png",
+      "assets\\images\\mock\\item_38_detail.png"
+    ],
+    "status": "available",
+    "wants": "Electronics or drone parts in return.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "Bring the drone and its charger.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.1419125,
+    "favorite": false
+  },
+  {
+    "id": "6e20efc1a451",
+    "owner_id": "trader_8",
+    "name": "Roof Rack + Cargo Box",
+    "description": "Roof Rack + Cargo Box, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "vehicles",
+    "condition": "good",
+    "tags": [
+      "vehicles",
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_39_front.png",
+      "assets\\images\\mock\\item_39_side.png",
+      "assets\\images\\mock\\item_39_detail.png"
+    ],
+    "status": "available",
+    "wants": "Outdoor gear.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.1954904,
+    "favorite": false
+  },
+  {
+    "id": "eaf13f943776",
+    "owner_id": "trader_6",
+    "name": "Pod-Car Detailing (full interior+exterior)",
+    "description": "Pod-Car Detailing (full interior+exterior) — offered as a service, no money involved, just a fair trade back.",
+    "kind": "service",
+    "category": "vehicles",
+    "condition": "good",
+    "tags": [
+      "vehicles",
+      "skills"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_40_front.png",
+      "assets\\images\\mock\\item_40_side.png",
+      "assets\\images\\mock\\item_40_detail.png"
+    ],
+    "status": "available",
+    "wants": "Vehicle accessories or parts.",
+    "wants_tags": [
+      "vehicles"
+    ],
+    "requirements": "Car must be accessible at a fixed address.",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 1,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.2543387,
+    "favorite": false
+  },
+  {
+    "id": "1c3364909310",
+    "owner_id": "trader_8",
+    "name": "Electric Cargo Trike",
+    "description": "Electric Cargo Trike, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "vehicles",
+    "condition": "good",
+    "tags": [
+      "vehicles",
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_41_front.png",
+      "assets\\images\\mock\\item_41_side.png",
+      "assets\\images\\mock\\item_41_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or bike parts.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.3123624,
+    "favorite": false
+  },
+  {
+    "id": "7cdac63358d2",
+    "owner_id": "trader_7",
+    "name": "Microblock Engineering Set (used, complete)",
+    "description": "Microblock Engineering Set (used, complete), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "toys_games",
+    "condition": "good",
+    "tags": [
+      "games"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_42_front.png",
+      "assets\\images\\mock\\item_42_side.png",
+      "assets\\images\\mock\\item_42_detail.png"
+    ],
+    "status": "available",
+    "wants": "Books or graphic novels.",
+    "wants_tags": [
+      "books"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.3735209,
+    "favorite": false
+  },
+  {
+    "id": "5036ee35b52c",
+    "owner_id": "trader_7",
+    "name": "Drone Racing Kit",
+    "description": "Drone Racing Kit, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "toys_games",
+    "condition": "good",
+    "tags": [
+      "games",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_43_front.png",
+      "assets\\images\\mock\\item_43_side.png",
+      "assets\\images\\mock\\item_43_detail.png"
+    ],
+    "status": "available",
+    "wants": "Outdoor or sports gear.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.4264984,
+    "favorite": false
+  },
+  {
+    "id": "22542ecfa33d",
+    "owner_id": "trader_7",
+    "name": "Strategy Holo-Game Mega-Bundle",
+    "description": "Strategy Holo-Game Mega-Bundle, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "toys_games",
+    "condition": "like_new",
+    "tags": [
+      "games"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_44_front.png",
+      "assets\\images\\mock\\item_44_side.png",
+      "assets\\images\\mock\\item_44_detail.png"
+    ],
+    "status": "available",
+    "wants": "Shelving or storage furniture.",
+    "wants_tags": [
+      "home"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.4825041,
+    "favorite": false
+  },
+  {
+    "id": "2f6aefc3c556",
+    "owner_id": "trader_2",
+    "name": "Acoustic Guitar",
+    "description": "Acoustic Guitar, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "music",
+    "condition": "good",
+    "tags": [
+      "music",
+      "instruments"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_45_front.png",
+      "assets\\images\\mock\\item_45_side.png",
+      "assets\\images\\mock\\item_45_detail.png"
+    ],
+    "status": "available",
+    "wants": "Looking for a keyboard/MIDI controller, or sports gear.",
+    "wants_tags": [
+      "sports"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 2,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.5447273,
+    "favorite": false
+  },
+  {
+    "id": "44c5c9acd6d0",
+    "owner_id": "trader_2",
+    "name": "Analog Synthesizer",
+    "description": "Analog Synthesizer, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "music",
+    "condition": "good",
+    "tags": [
+      "music",
+      "instruments",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_46_front.png",
+      "assets\\images\\mock\\item_46_side.png",
+      "assets\\images\\mock\\item_46_detail.png"
+    ],
+    "status": "available",
+    "wants": "Camera gear.",
+    "wants_tags": [
+      "photography"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.6035848,
+    "favorite": false
+  },
+  {
+    "id": "d48669a2e643",
+    "owner_id": "trader_2",
+    "name": "Audio Interface (4-in/4-out)",
+    "description": "Audio Interface (4-in/4-out), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "music",
+    "condition": "like_new",
+    "tags": [
+      "music",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_47_front.png",
+      "assets\\images\\mock\\item_47_side.png",
+      "assets\\images\\mock\\item_47_detail.png"
+    ],
+    "status": "available",
+    "wants": "Studio furniture or tools.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.65967,
+    "favorite": false
+  },
+  {
+    "id": "3c7308500504",
+    "owner_id": "trader_3",
+    "name": "4-Person Climate-Sealed Tent",
+    "description": "4-Person Climate-Sealed Tent, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "misc",
+    "condition": "good",
+    "tags": [
+      "outdoors"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_48_front.png",
+      "assets\\images\\mock\\item_48_side.png",
+      "assets\\images\\mock\\item_48_detail.png"
+    ],
+    "status": "available",
+    "wants": "Outdoor clothing.",
+    "wants_tags": [
+      "fashion"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.714241,
+    "favorite": false
+  },
+  {
+    "id": "a34f98d627e6",
+    "owner_id": "trader_5",
+    "name": "Air-Scrubber Houseplant Collection (8 plants)",
+    "description": "Air-Scrubber Houseplant Collection (8 plants), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "misc",
+    "condition": "good",
+    "tags": [
+      "plants",
+      "home"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_49_front.png",
+      "assets\\images\\mock\\item_49_side.png",
+      "assets\\images\\mock\\item_49_detail.png"
+    ],
+    "status": "available",
+    "wants": "Plant care books or pots.",
+    "wants_tags": [
+      "books"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.771155,
+    "favorite": false
+  },
+  {
+    "id": "123a9cb6c1c0",
+    "owner_id": "trader_4",
+    "name": "Ergonomic Pod-Office Chair",
+    "description": "Ergonomic Pod-Office Chair, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "misc",
+    "condition": "good",
+    "tags": [
+      "furniture",
+      "home"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_50_front.png",
+      "assets\\images\\mock\\item_50_side.png",
+      "assets\\images\\mock\\item_50_detail.png"
+    ],
+    "status": "available",
+    "wants": "A monitor or desk accessory.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.8242912,
+    "favorite": false
+  },
+  {
+    "id": "f6053ccc09b2",
+    "owner_id": "trader_7",
+    "name": "Mystery Grab Bag (contents unknown, allegedly cursed)",
+    "description": "Contents unknown. Weight suggests at least one (1) cursed object. Returns not accepted, mostly out of curiosity.",
+    "kind": "good",
+    "category": "misc",
+    "condition": "fair",
+    "tags": [
+      "questionable life choices"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_51_front.png",
+      "assets\\images\\mock\\item_51_side.png",
+      "assets\\images\\mock\\item_51_detail.png"
+    ],
+    "status": "available",
+    "wants": "Equally chaotic energy. Surprise me.",
+    "wants_tags": [
+      "questionable life choices"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.8779237,
+    "favorite": false
+  },
+  {
+    "id": "518f1fd13feb",
+    "owner_id": "trader_4",
+    "name": "Air Quality Drone Sensor",
+    "description": "Air Quality Drone Sensor, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "misc",
+    "condition": "new",
+    "tags": [
+      "electronics",
+      "home"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_52_front.png",
+      "assets\\images\\mock\\item_52_side.png",
+      "assets\\images\\mock\\item_52_detail.png"
+    ],
+    "status": "available",
+    "wants": "Tools or other gadgets.",
+    "wants_tags": [
+      "tools"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.9324453,
+    "favorite": false
+  },
+  {
+    "id": "a79bbe4dedec",
+    "owner_id": "trader_8",
+    "name": "Electric Hover-Scooter",
+    "description": "Electric Hover-Scooter, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "vehicles",
+    "condition": "good",
+    "tags": [
+      "vehicles",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_53_front.png",
+      "assets\\images\\mock\\item_53_side.png",
+      "assets\\images\\mock\\item_53_detail.png"
+    ],
+    "status": "traded",
+    "wants": "Games or gadgets.",
+    "wants_tags": [
+      "games"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677427.9836326,
+    "favorite": false
+  },
+  {
+    "id": "31cf031081cb",
+    "owner_id": "trader_7",
+    "name": "Retro Game Console + 10 Games",
+    "description": "Retro Game Console + 10 Games, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "toys_games",
+    "condition": "good",
+    "tags": [
+      "games",
+      "electronics"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_54_front.png",
+      "assets\\images\\mock\\item_54_side.png",
+      "assets\\images\\mock\\item_54_detail.png"
+    ],
+    "status": "traded",
+    "wants": "Other electronics or gadgets.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677428.034845,
+    "favorite": false
+  },
+  {
+    "id": "b5573318942f",
+    "owner_id": "local_user",
+    "name": "Salvaged Polaroid Camera",
+    "description": "Salvaged Polaroid Camera, in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "electronics",
+    "condition": "good",
+    "tags": [
+      "photography",
+      "vintage"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_55_front.png",
+      "assets\\images\\mock\\item_55_side.png",
+      "assets\\images\\mock\\item_55_detail.png"
+    ],
+    "status": "pending",
+    "wants": "A synth or guitar, something musical.",
+    "wants_tags": [
+      "music"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677428.0865142,
+    "favorite": false
+  },
+  {
+    "id": "c66cd09693b5",
+    "owner_id": "local_user",
+    "name": "Personal Vinyl Archive (25 records)",
+    "description": "Personal Vinyl Archive (25 records), in good trading condition. Open to reasonable offers.",
+    "kind": "good",
+    "category": "music",
+    "condition": "good",
+    "tags": [
+      "music",
+      "vintage"
+    ],
+    "photo_paths": [
+      "assets\\images\\mock\\item_56_front.png",
+      "assets\\images\\mock\\item_56_side.png",
+      "assets\\images\\mock\\item_56_detail.png"
+    ],
+    "status": "available",
+    "wants": "Headphones or audio gear.",
+    "wants_tags": [
+      "electronics"
+    ],
+    "requirements": "",
+    "value_points": 0,
+    "quantity": 1,
+    "view_count": 0,
+    "rating_avg": 0.0,
+    "rating_count": 0,
+    "created_at": 1782677428.1387415,
+    "favorite": false
+  }
+]

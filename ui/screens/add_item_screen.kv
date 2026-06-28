@@ -1,0 +1,396 @@
+#:import theme ui.styles.theme
+
+<SectionTag@Label>:
+    bold: True
+    color: theme.TEXT_DISABLED
+    font_size: theme.FONT_SIZE_MICRO
+    size_hint_y: None
+    height: dp(18)
+    halign: "left"
+    valign: "middle"
+    text_size: self.size
+
+<RoundedInput@TextInput>:
+    background_color: 0, 0, 0, 0
+    foreground_color: theme.TEXT_PRIMARY
+    hint_text_color: theme.TEXT_SECONDARY
+    cursor_color: theme.ACCENT_CYAN
+    padding: [dp(12), dp(12)]
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL_LIGHT
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_MD]
+
+<StepNavButton@AnimatedButton>:
+    size_hint_y: None
+    height: dp(50)
+    background_normal: ""
+    bold: True
+    font_size: theme.FONT_SIZE_BODY
+
+<AddItemScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(16), dp(8)]
+            spacing: dp(12)
+            BackButton:
+                text: "Cancel"
+            Label:
+                id: step_title
+                text: "What is it called?"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(28)
+            padding: [dp(24), dp(0)]
+            spacing: dp(8)
+            BoxLayout:
+                id: progress_dots
+                size_hint_x: None
+                width: self.minimum_width
+                spacing: dp(7)
+                ProgressDot:
+                ProgressDot:
+                ProgressDot:
+                ProgressDot:
+                ProgressDot:
+                ProgressDot:
+                ProgressDot:
+            Widget:
+            Label:
+                id: step_counter
+                text: "Step 1 of 7"
+                color: theme.TEXT_DISABLED
+                font_size: theme.FONT_SIZE_MICRO
+                size_hint_x: None
+                width: self.texture_size[0]
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [dp(24), dp(10), dp(24), dp(20)]
+                spacing: dp(18)
+
+                # ══ Step 0: Name ══════════════════════════════════════════
+                BoxLayout:
+                    id: step_0_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "WHAT IS IT CALLED?"
+                    RoundedInput:
+                        id: name_input
+                        hint_text: "Item or service name"
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(46)
+
+                # ══ Step 1: Photo ═════════════════════════════════════════
+                BoxLayout:
+                    id: step_1_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "ADD A PHOTO — helps people recognize it at a glance"
+                    Button:
+                        id: photo_btn
+                        text: "+ Add Photo"
+                        size_hint_y: None
+                        height: dp(44)
+                        background_normal: ""
+                        background_color: 0, 0, 0, 0
+                        color: theme.ACCENT_CYAN
+                        on_release: root.pick_photo()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+                    BoxLayout:
+                        id: photo_row
+                        size_hint_y: None
+                        height: dp(64)
+                        spacing: dp(8)
+
+                # ══ Step 2: Type & category ═══════════════════════════════
+                BoxLayout:
+                    id: step_2_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "IS THIS A GOOD OR A SERVICE?"
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(46)
+                        spacing: dp(10)
+                        ToggleButton:
+                            text: "Good"
+                            group: "kind"
+                            state: "down"
+                            background_normal: ""
+                            background_down: ""
+                            background_color: 0, 0, 0, 0
+                            color: theme.TYPE_GOODS if self.state == "down" else theme.TEXT_SECONDARY
+                            bold: True
+                            on_release: root.set_kind("Good")
+                            canvas.before:
+                                Color:
+                                    rgba: (theme.TYPE_GOODS[0], theme.TYPE_GOODS[1], theme.TYPE_GOODS[2], 0.16) if self.state == "down" else (theme.BG_PANEL_LIGHT[0], theme.BG_PANEL_LIGHT[1], theme.BG_PANEL_LIGHT[2], 0.6)
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                        ToggleButton:
+                            text: "Service / Skill"
+                            group: "kind"
+                            background_normal: ""
+                            background_down: ""
+                            background_color: 0, 0, 0, 0
+                            color: theme.TYPE_SERVICES if self.state == "down" else theme.TEXT_SECONDARY
+                            bold: True
+                            on_release: root.set_kind("Service")
+                            canvas.before:
+                                Color:
+                                    rgba: (theme.TYPE_SERVICES[0], theme.TYPE_SERVICES[1], theme.TYPE_SERVICES[2], 0.16) if self.state == "down" else (theme.BG_PANEL_LIGHT[0], theme.BG_PANEL_LIGHT[1], theme.BG_PANEL_LIGHT[2], 0.6)
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                    SectionTag:
+                        text: "CATEGORY & CONDITION"
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(46)
+                        spacing: dp(10)
+                        Spinner:
+                            id: category_spinner
+                            text: "Category"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                        Spinner:
+                            id: condition_spinner
+                            text: "Condition"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+
+                # ══ Step 3: Description ═══════════════════════════════════
+                BoxLayout:
+                    id: step_3_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "DESCRIBE IT — condition, specs, why someone would want it"
+                    RoundedInput:
+                        id: description_input
+                        hint_text: "Description"
+                        multiline: True
+                        size_hint_y: None
+                        height: dp(160)
+
+                # ══ Step 4: Tags & wants ═══════════════════════════════════
+                BoxLayout:
+                    id: step_4_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "TAGS — helps trade matching find this faster"
+                    RoundedInput:
+                        id: tags_input
+                        hint_text: "Tags, comma separated (e.g. music, vintage)"
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(46)
+                    SectionTag:
+                        text: "WHAT WOULD YOU ACCEPT IN TRADE?"
+                    RoundedInput:
+                        id: wants_input
+                        hint_text: "Free text, shown to others (e.g. headphones, tutoring, or a fair Special Trade)"
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(46)
+                    RoundedInput:
+                        id: wants_tags_input
+                        hint_text: "Same, but as tags (e.g. electronics, music) — powers trade matching"
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(46)
+                    RoundedInput:
+                        id: requirements_input
+                        hint_text: "Requirements to request this service (e.g. skill level, must provide own materials)"
+                        multiline: False
+                        size_hint_y: None
+                        height: 0
+                        opacity: 0
+
+                # ══ Step 5: Quantity ═══════════════════════════════════════
+                BoxLayout:
+                    id: step_5_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(10)
+                    SectionTag:
+                        text: "HOW MANY DO YOU HAVE?"
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(50)
+                        spacing: dp(14)
+                        Button:
+                            text: "-"
+                            size_hint_x: None
+                            width: dp(50)
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            bold: True
+                            on_release: root.adjust_quantity(-1)
+                        Label:
+                            id: quantity_value
+                            text: "1"
+                            bold: True
+                            color: theme.TEXT_PRIMARY
+                            font_size: theme.FONT_SIZE_TITLE
+                            size_hint_x: None
+                            width: dp(50)
+                        Button:
+                            text: "+"
+                            size_hint_x: None
+                            width: dp(50)
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            bold: True
+                            on_release: root.adjust_quantity(1)
+
+                # ══ Step 6: Preview & confirm ══════════════════════════════
+                BoxLayout:
+                    id: step_6_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    spacing: dp(8)
+                    SectionTag:
+                        text: "PREVIEW — this is what others will see"
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        padding: dp(16)
+                        spacing: dp(6)
+                        canvas.before:
+                            Color:
+                                rgba: theme.CARD_SURFACE
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_LG]
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(24)
+                            spacing: dp(10)
+                            Label:
+                                id: preview_name
+                                text: ""
+                                bold: True
+                                color: theme.TEXT_PRIMARY
+                                font_size: theme.FONT_SIZE_SUBTITLE
+                                halign: "left"
+                                text_size: self.size
+                            Label:
+                                id: preview_type
+                                text: ""
+                                bold: True
+                                font_size: theme.FONT_SIZE_SMALL
+                                size_hint_x: None
+                                width: self.texture_size[0] + dp(4)
+                        Label:
+                            id: preview_meta
+                            text: ""
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_SMALL
+                            size_hint_y: None
+                            height: dp(18)
+                            halign: "left"
+                            text_size: self.size
+                        Label:
+                            id: preview_description
+                            text: ""
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_BODY
+                            halign: "left"
+                            valign: "top"
+                            text_size: self.width, None
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        Label:
+                            id: preview_wants
+                            text: ""
+                            color: theme.ACCENT_CYAN
+                            font_size: theme.FONT_SIZE_SMALL
+                            size_hint_y: None
+                            height: dp(18)
+                            halign: "left"
+                            text_size: self.size
+                        Label:
+                            id: preview_photo_note
+                            text: ""
+                            color: theme.TEXT_DISABLED
+                            font_size: theme.FONT_SIZE_MICRO
+                            size_hint_y: None
+                            height: dp(16)
+                            halign: "left"
+                            text_size: self.size
+
+                Label:
+                    id: status_label
+                    color: theme.ACCENT_MAGENTA
+                    size_hint_y: None
+                    height: dp(20)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(66)
+            padding: [dp(24), dp(8)]
+            spacing: dp(12)
+            StepNavButton:
+                id: back_step_btn
+                text: "Back"
+                background_color: theme.BG_PANEL_LIGHT
+                color: theme.TEXT_PRIMARY
+                size_hint_x: None
+                width: dp(120)
+                on_release: root.prev_step()
+            StepNavButton:
+                id: next_step_btn
+                text: "Next"
+                background_color: theme.ACCENT_CYAN
+                color: theme.BG_DEEP
+                on_release: root.next_step()

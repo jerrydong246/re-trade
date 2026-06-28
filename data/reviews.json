@@ -1,0 +1,38 @@
+[
+  {
+    "id": "e814ec53484f",
+    "trade_id": "seed_trade_settled",
+    "reviewer_id": "trader_7",
+    "reviewee_id": "trader_8",
+    "rating": 5,
+    "comment": "Scooter was exactly as described, smooth handoff at the hub.",
+    "created_at": 1782677428.3924813
+  },
+  {
+    "id": "6ec1179d8876",
+    "trade_id": "seed_trade_settled",
+    "reviewer_id": "trader_8",
+    "reviewee_id": "trader_7",
+    "rating": 4,
+    "comment": "Console worked great, a couple of cartridges were a bit dusty but no big deal.",
+    "created_at": 1782677428.3924813
+  },
+  {
+    "id": "8f80c814897c",
+    "trade_id": "",
+    "reviewer_id": "trader_3",
+    "reviewee_id": "trader_6",
+    "rating": 5,
+    "comment": "Devon fixed my tent poles in exchange for trail snacks. Absolute legend.",
+    "created_at": 1782677428.3924813
+  },
+  {
+    "id": "dfb9170f8a27",
+    "trade_id": "",
+    "reviewer_id": "trader_9",
+    "reviewee_id": "trader_2",
+    "rating": 5,
+    "comment": "Traded tutoring for guitar lessons, Noah is a patient teacher.",
+    "created_at": 1782677428.3924813
+  }
+]

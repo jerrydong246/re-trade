@@ -1,0 +1,466 @@
+#:import theme ui.styles.theme
+
+# Trade row card — one trade / discovered loop
+<TradeRow>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    padding: [dp(20), dp(16), dp(20), dp(16)]
+    spacing: dp(10)
+    canvas.before:
+        # Card surface
+        Color:
+            rgba: theme.BG_PANEL
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_XL]
+        # Default border
+        Color:
+            rgba: theme.BORDER_SOFT
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_XL)
+            width: 0.8
+        # Loop mode: violet accent border
+        Color:
+            rgba: (0.55, 0.25, 0.95, 0.35) if root.loop_mode else (0, 0, 0, 0)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_XL)
+            width: 1.4
+        # Loop mode: top highlight
+        Color:
+            rgba: (0.55, 0.25, 0.95, 0.18) if root.loop_mode else (0, 0, 0, 0)
+        RoundedRectangle:
+            pos: self.x + dp(5), self.y + self.height - dp(2)
+            size: self.width - dp(10), dp(2)
+            radius: [theme.RADIUS_XL, theme.RADIUS_XL, 0, 0]
+
+    # Loop visualisation (shown when height > 0)
+    BoxLayout:
+        id: graph_holder
+        size_hint_y: None
+        height: 0
+
+    # Mini item preview (direct trades — populated from Python)
+    BoxLayout:
+        id: mini_preview_row
+        size_hint_y: None
+        height: 0
+        spacing: dp(8)
+
+    # Trade summary
+    Label:
+        id: summary_label
+        color: theme.TEXT_PRIMARY
+        bold: True
+        font_size: theme.FONT_SIZE_BODY
+        halign: "left"
+        valign: "top"
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(4)
+
+    # Optional note
+    Label:
+        id: note_label
+        color: theme.TEXT_SECONDARY
+        font_size: theme.FONT_SIZE_SMALL
+        halign: "left"
+        valign: "top"
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(2) if self.text else 0
+
+    # Status name + explanation
+    Label:
+        id: status_label
+        color: theme.ACCENT_GREEN
+        bold: True
+        font_size: theme.FONT_SIZE_BODY
+        halign: "left"
+        valign: "top"
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(2)
+    Label:
+        id: status_explanation_label
+        color: theme.TEXT_SECONDARY
+        font_size: theme.FONT_SIZE_SMALL
+        halign: "left"
+        valign: "top"
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(2) if self.text else 0
+
+    # Step-progress dots — color matches the trade's type
+    BoxLayout:
+        id: progress_dots_row
+        size_hint_y: None
+        height: dp(14) if self.opacity else 0
+        spacing: dp(6)
+
+    # Chat button (always shown)
+    BoxLayout:
+        id: chat_row
+        size_hint_y: None
+        height: dp(36)
+        spacing: dp(10)
+        Button:
+            id: chat_btn
+            text: "💬 Open Chat"
+            background_normal: ""
+            background_color: 0, 0, 0, 0
+            color: theme.ACCENT_CYAN
+            font_size: theme.FONT_SIZE_SMALL
+            size_hint_x: None
+            width: dp(140)
+            canvas.before:
+                Color:
+                    rgba: theme.BG_PANEL_LIGHT
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+    # Accept/decline buttons
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        spacing: dp(10)
+
+        Button:
+            id: accept_btn
+            text: "Accept"
+            background_normal: ""
+            background_color: theme.ACCENT_GREEN
+            color: theme.BG_DEEP
+            bold: True
+            size_hint_x: None
+            width: dp(160)
+            font_size: theme.FONT_SIZE_SMALL
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.16
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.ACCENT_GREEN
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+        Button:
+            id: decline_btn
+            text: "Decline"
+            background_normal: ""
+            background_color: theme.BG_PANEL_LIGHT
+            color: theme.TEXT_SECONDARY
+            size_hint_x: None
+            width: dp(90)
+            font_size: theme.FONT_SIZE_SMALL
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.12
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.BG_PANEL_LIGHT
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+    # Drop-off action
+    BoxLayout:
+        id: dropoff_row
+        size_hint_y: None
+        height: dp(40) if self.opacity else 0
+        spacing: dp(10)
+        AnimatedButton:
+            id: dropoff_btn
+            text: "Mark as Dropped Off at Hub"
+            background_normal: ""
+            background_color: theme.ACCENT_CYAN
+            color: theme.BG_DEEP
+            bold: True
+            font_size: theme.FONT_SIZE_SMALL
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.16
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.ACCENT_CYAN
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+    # Cancel — only the trade's own proposer can withdraw it, only while
+    # it's still early enough that nothing physical has happened yet
+    BoxLayout:
+        id: cancel_row
+        size_hint_y: None
+        height: dp(48) if self.opacity else 0
+        Button:
+            id: cancel_btn
+            text: "Cancel This Trade"
+            background_normal: ""
+            background_color: theme.BG_PANEL_LIGHT
+            color: theme.ACCENT_RED
+            bold: True
+            font_size: theme.FONT_SIZE_BODY
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.12
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.BG_PANEL_LIGHT
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+    # Verification actions — local user confirming they actually received
+    # their side (or flagging that the other party didn't deliver)
+    BoxLayout:
+        id: verify_row
+        size_hint_y: None
+        height: dp(48) if self.opacity else 0
+        spacing: dp(10)
+        AnimatedButton:
+            id: approve_btn
+            text: "Validate — I Got It"
+            background_normal: ""
+            background_color: theme.ACCENT_GREEN
+            color: theme.BG_DEEP
+            bold: True
+            font_size: theme.FONT_SIZE_BODY
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.16
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.ACCENT_GREEN
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+        Button:
+            id: reject_btn
+            text: "Report a Problem"
+            background_normal: ""
+            background_color: theme.ACCENT_RED
+            color: (1, 1, 1, 1)
+            bold: True
+            size_hint_x: None
+            width: dp(160)
+            font_size: theme.FONT_SIZE_SMALL
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.16
+                RoundedRectangle:
+                    pos: self.x, self.y - dp(2)
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+                Color:
+                    rgba: theme.ACCENT_RED
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+
+# ── Trades list screen ────────────────────────────────────────────────────────
+<MyTradesScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Header bar
+        BoxLayout:
+            size_hint_y: None
+            height: dp(72)
+            padding: [dp(28), dp(14), dp(28), dp(14)]
+            canvas.before:
+                Color:
+                    rgba: theme.BG_PANEL
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            BackButton:
+                pos_hint: {"center_y": 0.5}
+            Widget:
+                size_hint_x: None
+                width: dp(12)
+            BoxLayout:
+                orientation: "vertical"
+                spacing: dp(3)
+                Label:
+                    text: "Active Trades"
+                    bold: True
+                    color: theme.TEXT_PRIMARY
+                    font_size: theme.FONT_SIZE_TITLE
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(30)
+                Label:
+                    text: "Your active trades, proposals, and discovered loops."
+                    color: theme.TEXT_SECONDARY
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(18)
+
+        # Explainer banner — what this page is and how to use it
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            padding: [dp(28), dp(8), dp(28), dp(8)]
+            canvas.before:
+                Color:
+                    rgba: theme.ACCENT_VIOLET[0], theme.ACCENT_VIOLET[1], theme.ACCENT_VIOLET[2], 0.10
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Trades you've sent or received show up here as simple give/get cards. Special Trade loops (3+ people swapping in a circle) show all the steps so you can see what everyone gives and gets."
+                color: theme.TEXT_SECONDARY
+                font_size: theme.FONT_SIZE_SMALL
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        # Empty state
+        Label:
+            id: empty_label
+            text: "No active trades yet.\n\nProposed trades, escrow status, and discovered Special Trade loops will appear here."
+            color: theme.TEXT_SECONDARY
+            font_size: theme.FONT_SIZE_BODY
+            halign: "center"
+            valign: "middle"
+            text_size: self.width - dp(60), None
+            size_hint_y: None
+            height: dp(100) if self.opacity else 0
+            opacity: 0
+
+        # Trade rows
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(0)
+
+                BoxLayout:
+                    id: trades_box
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: dp(16)
+                    padding: [dp(28), dp(20), dp(28), dp(20)]
+
+                # ── Demo animation strip ──────────────────────────────────
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: self.minimum_height
+                    padding: [dp(28), dp(16), dp(28), dp(48)]
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: theme.BG_PANEL
+                        Rectangle:
+                            pos: self.pos
+                            size: self.size
+                        Color:
+                            rgba: theme.BORDER_SOFT
+                        Line:
+                            points: [self.x, self.y + self.height, self.x + self.width, self.y + self.height]
+                            width: 1
+
+                    Label:
+                        text: "Replay Animations"
+                        bold: True
+                        color: theme.TEXT_DISABLED
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_y: None
+                        height: dp(20)
+                        halign: "left"
+                        valign: "middle"
+                        text_size: self.size
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+                        spacing: dp(10)
+
+                        Button:
+                            text: "Trade Complete"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.ACCENT_GREEN
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.demo_trade_animation()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                        Button:
+                            text: "Add to Backpack"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.ACCENT_CYAN
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.demo_backpack_animation()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                        Button:
+                            text: "Loop Complete"
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.ACCENT_VIOLET
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.demo_loop_animation()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]

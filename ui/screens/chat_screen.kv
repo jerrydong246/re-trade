@@ -1,0 +1,135 @@
+#:import theme ui.styles.theme
+#:import copy ui.copy
+
+<SuggestionChip@ButtonBehavior+Label>:
+    bold: True
+    color: theme.ACCENT_MAGENTA
+    font_size: theme.FONT_SIZE_SMALL
+    size_hint: None, None
+    padding: [dp(14), dp(0)]
+    size: self.texture_size[0] + dp(28), dp(34)
+    halign: "center"
+    valign: "middle"
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL_ELEVATED
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [min(theme.RADIUS_PILL, self.height / 2)]
+        Color:
+            rgba: theme.ACCENT_MAGENTA[0], theme.ACCENT_MAGENTA[1], theme.ACCENT_MAGENTA[2], 0.35
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, min(theme.RADIUS_PILL, self.height / 2))
+            width: 0.8
+
+<ChatScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── Header ────────────────────────────────────────────────────────
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(58)
+            padding: [dp(14), dp(6), dp(14), dp(4)]
+            canvas.before:
+                Color:
+                    rgba: theme.BG_PANEL
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0, 0, 0, 0.20
+                Rectangle:
+                    pos: self.x, self.y - dp(3)
+                    size: self.width, dp(3)
+
+            BoxLayout:
+                size_hint_y: None
+                height: dp(26)
+                spacing: dp(8)
+                Icon:
+                    name: "chat"
+                    color: theme.ACCENT_MAGENTA
+                    size: dp(20), dp(20)
+                    size_hint: None, None
+                    pos_hint: {"center_y": 0.5}
+                Label:
+                    text: "Trade Assistant"
+                    bold: True
+                    color: theme.ACCENT_CYAN
+                    font_size: theme.FONT_SIZE_SUBTITLE
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                Label:
+                    id: provider_label
+                    text: "Assistant: -"
+                    color: theme.TEXT_SECONDARY
+                    size_hint_x: None
+                    width: dp(160)
+                    font_size: theme.FONT_SIZE_SMALL
+                    halign: "right"
+                    valign: "middle"
+                    text_size: self.size
+
+            Label:
+                text: copy.CHAT_HEADER_SUBTITLE
+                color: theme.TEXT_SECONDARY
+                font_size: theme.FONT_SIZE_SMALL
+                halign: "left"
+                valign: "top"
+                text_size: self.width, None
+                size_hint_y: None
+                height: dp(18)
+                shorten: True
+
+        BouncyScrollView:
+            BoxLayout:
+                id: messages_box
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(12)
+                spacing: dp(8)
+
+        # ── Suggested prompts (only shown on an empty conversation) ──────
+        BoxLayout:
+            id: suggestions_row
+            size_hint_y: None
+            height: dp(42) if self.opacity else 0
+            opacity: 0
+            disabled: True
+            padding: [dp(12), dp(0), dp(12), dp(0)]
+            spacing: dp(8)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(52)
+            padding: [dp(12), dp(6)]
+            spacing: dp(8)
+            TextInput:
+                id: message_input
+                hint_text: "Ask about an item, fair trade value, what you can get for your backpack..."
+                multiline: False
+                background_color: theme.BG_PANEL_LIGHT
+                foreground_color: theme.TEXT_PRIMARY
+                hint_text_color: theme.TEXT_SECONDARY
+                on_text_validate: root.send_message()
+            AnimatedButton:
+                id: send_btn
+                text: "Send"
+                size_hint_x: None
+                width: dp(80)
+                background_normal: ""
+                background_color: theme.ACCENT_CYAN
+                color: theme.BG_DEEP
+                bold: True
+                on_release: root.send_message()

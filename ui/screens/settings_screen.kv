@@ -1,0 +1,431 @@
+#:import theme ui.styles.theme
+#:import config config
+
+<SectionLabel@Label>:
+    bold: True
+    color: theme.ACCENT_CYAN
+    font_size: theme.FONT_SIZE_SUBTITLE
+    size_hint_y: None
+    height: dp(28)
+    halign: "left"
+    text_size: self.size
+
+<SettingRow@BoxLayout>:
+    size_hint_y: None
+    height: dp(40)
+    spacing: dp(10)
+    label_text: ""
+    Label:
+        text: root.label_text
+        color: theme.TEXT_PRIMARY
+        font_size: theme.FONT_SIZE_BODY
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+
+<SettingsCard@BoxLayout>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    padding: dp(16)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_LG]
+        Color:
+            rgba: theme.BORDER_SOFT
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_LG)
+            width: 0.8
+
+<SettingsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: [dp(16), dp(8)]
+            spacing: dp(12)
+            BackButton:
+            Label:
+                text: "SETTINGS"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                text_size: self.size
+
+        BouncyScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(20)
+                spacing: dp(16)
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "About"
+                    Button:
+                        text: f"About {config.APP_NAME}"
+                        size_hint_y: None
+                        height: dp(40)
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.ACCENT_CYAN
+                        on_release: root.open_about()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Account"
+                    TextInput:
+                        id: name_input
+                        hint_text: "Display name"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    TextInput:
+                        id: bio_input
+                        hint_text: "Bio"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    TextInput:
+                        id: skills_input
+                        hint_text: "Skills / competences, comma separated (no LinkedIn needed — just type them)"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    TextInput:
+                        id: looking_for_input
+                        hint_text: "What are you looking for in trades?"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    TextInput:
+                        id: offering_input
+                        hint_text: "What do you usually have to offer?"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    TextInput:
+                        id: social_links_input
+                        hint_text: "Social / contact links (optional)"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                    AnimatedButton:
+                        text: "Save Profile"
+                        size_hint_y: None
+                        height: dp(40)
+                        background_normal: ""
+                        background_color: theme.ACCENT_CYAN
+                        color: theme.BG_DEEP
+                        bold: True
+                        on_release: root.save_profile()
+                        canvas.before:
+                            Color:
+                                rgba: theme.ACCENT_CYAN
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Language"
+                    Label:
+                        text: "Used for the AI assistant and any text we localize."
+                        color: theme.TEXT_DISABLED
+                        font_size: theme.FONT_SIZE_MICRO
+                        size_hint_y: None
+                        height: dp(16)
+                        halign: "left"
+                        text_size: self.size
+                    SettingRow:
+                        label_text: "Preferred language"
+                        Spinner:
+                            id: language_spinner
+                            text: "English"
+                            values: ["English", "Francais", "Espanol", "Deutsch", "Portugues"]
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            size_hint_x: None
+                            width: dp(160)
+                            on_text: root.set_choice_pref("language", self.text)
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "AI Assistant"
+                    TextInput:
+                        id: ai_prefs_input
+                        hint_text: "Tell the AI what you care about (e.g. 'I'm into vintage electronics and outdoor gear')"
+                        multiline: False
+                        background_color: theme.BG_PANEL_LIGHT
+                        foreground_color: theme.TEXT_PRIMARY
+                        hint_text_color: theme.TEXT_SECONDARY
+                        size_hint_y: None
+                        height: dp(40)
+                        on_text_validate: root.save_profile()
+                    Label:
+                        id: ai_status_label
+                        color: theme.ACCENT_GREEN
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_y: None
+                        height: dp(20)
+                        halign: "left"
+                        text_size: self.size
+                    Label:
+                        id: gpt_status_label
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_y: None
+                        height: dp(18)
+                        halign: "left"
+                        text_size: self.size
+                    Label:
+                        id: claude_status_label
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_y: None
+                        height: dp(18)
+                        halign: "left"
+                        text_size: self.size
+                    Label:
+                        id: qwen_status_label
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        size_hint_y: None
+                        height: dp(18)
+                        halign: "left"
+                        text_size: self.size
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Trade Preferences"
+                    SettingRow:
+                        label_text: "Default delivery method"
+                        Spinner:
+                            id: delivery_spinner
+                            text: "Hand off (free)"
+                            values: ["Hand off (free)", "Deliver for a fee"]
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            size_hint_x: None
+                            width: dp(180)
+                            on_text: root.set_choice_pref("default_delivery_method", self.text)
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                    SettingRow:
+                        label_text: "Default search sort"
+                        Spinner:
+                            id: sort_spinner
+                            text: "Relevance"
+                            values: ["Relevance", "Newest", "Value: High to Low", "Value: Low to High", "Top Rated"]
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            size_hint_x: None
+                            width: dp(180)
+                            on_text: root.set_choice_pref("default_sort", self.text)
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Sound Effects"
+                    Label:
+                        text: "UI sounds play on clicks, trades, and notifications. Toggle off to silence them instantly."
+                        color: theme.TEXT_DISABLED
+                        font_size: theme.FONT_SIZE_MICRO
+                        size_hint_y: None
+                        height: dp(16)
+                        halign: "left"
+                        text_size: self.size
+                    SettingRow:
+                        label_text: "Sound effects"
+                        Switch:
+                            id: switch_sound_effects_enabled
+                            on_active: root.toggle_pref("sound_effects_enabled", self.active)
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Notifications"
+                    SettingRow:
+                        label_text: "Trade status updates"
+                        Switch:
+                            id: switch_notif_trade_status
+                            on_active: root.toggle_pref("notif_trade_status", self.active)
+                    SettingRow:
+                        label_text: "Points activity"
+                        Switch:
+                            id: switch_notif_points
+                            on_active: root.toggle_pref("notif_points", self.active)
+                    SettingRow:
+                        label_text: "Marketing emails (we won't spam you)"
+                        Switch:
+                            id: switch_notif_marketing
+                            on_active: root.toggle_pref("notif_marketing", self.active)
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Privacy"
+                    SettingRow:
+                        label_text: "Show my profile to other traders"
+                        Switch:
+                            id: switch_show_profile_public
+                            on_active: root.toggle_pref("show_profile_public", self.active)
+                    SettingRow:
+                        label_text: "Show my points balance on my profile"
+                        Switch:
+                            id: switch_show_points_public
+                            on_active: root.toggle_pref("show_points_public", self.active)
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Appearance"
+                    SettingRow:
+                        label_text: "Accent color"
+                        Spinner:
+                            id: accent_spinner
+                            text: "Cyan"
+                            values: ["Cyan", "Magenta", "Green", "Gold"]
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            size_hint_x: None
+                            width: dp(140)
+                            on_text: root.set_choice_pref("accent_color", self.text)
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                    SettingRow:
+                        label_text: "Text size"
+                        Spinner:
+                            id: text_size_spinner
+                            text: "Medium"
+                            values: ["Small", "Medium", "Large"]
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.TEXT_PRIMARY
+                            size_hint_x: None
+                            width: dp(140)
+                            on_text: root.set_choice_pref("text_size", self.text)
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                    SettingRow:
+                        label_text: "Reduce motion/animations"
+                        Switch:
+                            id: switch_reduce_motion
+                            on_active: root.toggle_pref("reduce_motion", self.active)
+
+                SettingsCard:
+                    SectionLabel:
+                        text: "Data"
+                    Button:
+                        text: "Export My Data (JSON)"
+                        size_hint_y: None
+                        height: dp(40)
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.TEXT_PRIMARY
+                        on_release: root.export_data()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+                    Button:
+                        text: "Reset Demo Data (erases everything you've added)"
+                        size_hint_y: None
+                        height: dp(40)
+                        background_normal: ""
+                        background_color: theme.BG_PANEL_LIGHT
+                        color: theme.ACCENT_RED
+                        on_release: root.reset_demo_data()
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL_LIGHT
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [theme.RADIUS_MD]
+
+                SettingsCard:
+                    SectionLabel:
+                        text: f"About {config.APP_NAME}"
+                    Label:
+                        text: config.APP_NAME + " — " + config.APP_TAGLINE + "\nA barter exchange demo. No real payments are processed anywhere in this app."
+                        color: theme.TEXT_SECONDARY
+                        font_size: theme.FONT_SIZE_SMALL
+                        halign: "left"
+                        valign: "top"
+                        text_size: self.width, None
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(10)

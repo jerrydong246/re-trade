@@ -1,0 +1,68 @@
+#:import theme ui.styles.theme
+#:import copy ui.copy
+
+<ItemActionBar>:
+    size_hint_y: None
+    height: dp(64)
+    spacing: dp(10)
+
+    BoxLayout:
+        id: trade_col
+        orientation: "vertical"
+        spacing: dp(2)
+        AnimatedButton:
+            id: trade_btn
+            text: "Propose Trade"
+            background_normal: ""
+            background_color: 0, 0, 0, 0
+            color: theme.BG_DEEP
+            bold: True
+            size_hint_y: None
+            height: dp(48)
+            on_release: root.on_trade()
+            canvas.before:
+                Color:
+                    rgba: theme.ACCENT_CYAN
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+        Label:
+            text: copy.PROPOSE_TRADE_HINT
+            color: theme.TEXT_DISABLED
+            font_size: theme.FONT_SIZE_MICRO
+            size_hint_y: None
+            height: dp(14)
+            opacity: 0 if root.is_own else 1
+
+    BoxLayout:
+        id: points_col
+        orientation: "vertical"
+        spacing: dp(2)
+        opacity: 1 if root.is_own else 0
+        AnimatedButton:
+            id: points_btn
+            text: "Convert to Points"
+            background_normal: ""
+            background_color: 0, 0, 0, 0
+            color: theme.BG_DEEP
+            bold: True
+            size_hint_y: None
+            height: dp(48)
+            opacity: 0
+            disabled: True
+            on_release: root.on_convert_points()
+            canvas.before:
+                Color:
+                    rgba: theme.ACCENT_GOLD
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [theme.RADIUS_MD]
+        Label:
+            text: copy.CONVERT_POINTS_HINT
+            color: theme.TEXT_DISABLED
+            font_size: theme.FONT_SIZE_MICRO
+            size_hint_y: None
+            height: dp(14)
+            opacity: 0 if not root.is_own else 1

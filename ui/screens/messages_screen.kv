@@ -1,0 +1,302 @@
+#:import theme ui.styles.theme
+
+<MessageThreadRow>:
+    size_hint_y: None
+    height: dp(68)
+    padding: [dp(14), dp(8)]
+    spacing: dp(12)
+    canvas.before:
+        Color:
+            rgba: theme.BG_PANEL
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [theme.RADIUS_MD]
+        Color:
+            rgba: theme.BORDER_SOFT
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, theme.RADIUS_MD)
+            width: 0.8
+
+    AsyncImage:
+        id: avatar_img
+        size_hint: None, None
+        size: dp(44), dp(44)
+        allow_stretch: True
+        keep_ratio: True
+        canvas.before:
+            Color:
+                rgba: theme.BG_PANEL_LIGHT
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [theme.RADIUS_PILL]
+
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(2)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(20)
+            Label:
+                id: name_label
+                text: ""
+                bold: True
+                color: theme.TEXT_PRIMARY
+                font_size: theme.FONT_SIZE_BODY
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+            Label:
+                id: time_label
+                text: ""
+                color: theme.TEXT_DISABLED
+                font_size: theme.FONT_SIZE_MICRO
+                halign: "right"
+                valign: "middle"
+                text_size: self.size
+                size_hint_x: None
+                width: dp(42)
+        Label:
+            id: preview_label
+            text: ""
+            color: theme.TEXT_SECONDARY if not root.unread else theme.TEXT_PRIMARY
+            bold: root.unread
+            font_size: theme.FONT_SIZE_SMALL
+            halign: "left"
+            valign: "middle"
+            text_size: self.size
+            shorten: True
+            size_hint_y: None
+            height: dp(18)
+
+    Widget:
+        id: unread_dot
+        size_hint: None, None
+        size: (dp(9), dp(9)) if root.unread else (0, 0)
+        pos_hint: {"center_y": 0.5}
+        canvas.before:
+            Color:
+                rgba: theme.ACCENT_CYAN
+            Ellipse:
+                pos: self.pos
+                size: self.size
+
+<MessagesScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: theme.BG_DEEP
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56) if not root.showing_chat else 0
+            opacity: 0 if root.showing_chat else 1
+            padding: [dp(16), dp(8)]
+            spacing: dp(12)
+            Label:
+                text: "MESSAGES"
+                bold: True
+                color: theme.ACCENT_CYAN
+                font_size: theme.FONT_SIZE_TITLE
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        # ══ List vs. chat — a real nested ScreenManager instead of manually
+        # juggling size_hint/opacity/disabled on two sibling BoxLayouts.
+        # That tri-state was fragile (a stale frame meant a blank screen);
+        # ScreenManager only ever renders the current screen, full stop.
+        ScreenManager:
+            id: msg_sm
+
+            Screen:
+                name: "list"
+
+                BoxLayout:
+                    orientation: "vertical"
+
+                    BoxLayout:
+                        id: search_row
+                        size_hint_y: None
+                        height: dp(44) if self.opacity else 0
+                        opacity: 1 if root.has_threads else 0
+                        padding: [dp(16), dp(0), dp(16), dp(8)]
+                        TextInput:
+                            hint_text: "Search people you've talked with..."
+                            multiline: False
+                            background_color: theme.BG_PANEL_LIGHT
+                            foreground_color: theme.TEXT_PRIMARY
+                            hint_text_color: theme.TEXT_SECONDARY
+                            cursor_color: theme.ACCENT_CYAN
+                            padding: [dp(12), dp(9)]
+                            on_text: root.on_search_text(self.text)
+
+                    BoxLayout:
+                        id: empty_box
+                        orientation: "vertical"
+                        spacing: dp(10)
+                        padding: [dp(40), dp(20)]
+                        opacity: 0 if root.has_threads else 1
+                        size_hint_y: None
+                        height: 0 if root.has_threads else dp(150)
+                        Label:
+                            text: "Wanna chat?"
+                            bold: True
+                            color: theme.TEXT_PRIMARY
+                            font_size: theme.FONT_SIZE_SUBTITLE
+                            size_hint_y: None
+                            height: dp(26)
+                        Label:
+                            text: "Conversations start from a listing — open any item and tap \"Talk about this trade\" to message its owner. New chats show up here automatically."
+                            color: theme.TEXT_SECONDARY
+                            font_size: theme.FONT_SIZE_SMALL
+                            halign: "center"
+                            valign: "top"
+                            text_size: self.width, None
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        AnimatedButton:
+                            text: "Browse Discover"
+                            size_hint: None, None
+                            size: dp(160), dp(38)
+                            pos_hint: {"center_x": 0.5}
+                            background_normal: ""
+                            background_color: theme.ACCENT_CYAN
+                            color: theme.BG_DEEP
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.go_discover()
+
+                    BouncyScrollView:
+                        BoxLayout:
+                            id: threads_box
+                            orientation: "vertical"
+                            size_hint_y: None
+                            height: self.minimum_height
+                            padding: [dp(16), dp(0), dp(16), dp(20)]
+                            spacing: dp(8)
+
+            # ══ Inline chat screen — swaps in over the list when a thread opens ═
+            Screen:
+                name: "chat"
+
+                BoxLayout:
+                    orientation: "vertical"
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(48)
+                        padding: [dp(16), dp(6)]
+                        spacing: dp(10)
+                        canvas.before:
+                            Color:
+                                rgba: theme.BG_PANEL
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+                        Button:
+                            text: "< Back"
+                            size_hint_x: None
+                            width: dp(72)
+                            background_normal: ""
+                            background_color: theme.BG_PANEL_LIGHT
+                            color: theme.ACCENT_CYAN
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.back_to_list()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+                        AsyncImage:
+                            id: chat_avatar
+                            size_hint: None, None
+                            size: dp(32), dp(32)
+                            allow_stretch: True
+                            keep_ratio: True
+                            canvas.before:
+                                Color:
+                                    rgba: theme.BG_PANEL_LIGHT
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_PILL]
+                        BoxLayout:
+                            orientation: "vertical"
+                            Label:
+                                id: chat_name_label
+                                text: ""
+                                bold: True
+                                color: theme.TEXT_PRIMARY
+                                font_size: theme.FONT_SIZE_BODY
+                                halign: "left"
+                                valign: "bottom"
+                                text_size: self.size
+                            Label:
+                                id: chat_listing_label
+                                text: ""
+                                color: theme.TEXT_DISABLED
+                                font_size: theme.FONT_SIZE_MICRO
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.size
+
+                        AnimatedButton:
+                            text: "✦ AI"
+                            size_hint_x: None
+                            width: dp(56)
+                            background_normal: ""
+                            background_color: 0, 0, 0, 0
+                            color: theme.ACCENT_MAGENTA
+                            bold: True
+                            font_size: theme.FONT_SIZE_SMALL
+                            on_release: root.open_ai_assist()
+                            canvas.before:
+                                Color:
+                                    rgba: theme.ACCENT_MAGENTA[0], theme.ACCENT_MAGENTA[1], theme.ACCENT_MAGENTA[2], 0.15
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [theme.RADIUS_MD]
+
+                    BouncyScrollView:
+                        id: chat_scroller
+                        BoxLayout:
+                            id: messages_box
+                            orientation: "vertical"
+                            size_hint_y: None
+                            height: self.minimum_height
+                            padding: [dp(14), dp(10)]
+                            spacing: dp(8)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(52)
+                        padding: [dp(12), dp(8)]
+                        spacing: dp(8)
+                        TextInput:
+                            id: chat_input
+                            hint_text: "Type a message..."
+                            multiline: False
+                            background_color: theme.BG_PANEL_LIGHT
+                            foreground_color: theme.TEXT_PRIMARY
+                            hint_text_color: theme.TEXT_SECONDARY
+                            cursor_color: theme.ACCENT_CYAN
+                            on_text_validate: root.send_message()
+                        AnimatedButton:
+                            id: send_btn
+                            text: "Send"
+                            size_hint_x: None
+                            width: dp(72)
+                            background_normal: ""
+                            background_color: theme.ACCENT_CYAN
+                            color: theme.BG_DEEP
+                            bold: True
+                            on_release: root.send_message()
